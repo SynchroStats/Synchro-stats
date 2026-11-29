@@ -401,6 +401,7 @@
             <button class="btn" onclick="switchTab('classement')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">🏆 Rankings</button>
             <button class="btn" onclick="switchTab('comparaisons')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">🏒 Teams</button>
             <button class="btn" onclick="switchTab('statistiques')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">📈 Statistics</button>
+            <button class="btn" onclick="switchTab('synchro9')" style="background:white;color:#e11d8f;border:2px solid #e11d8f;font-weight:600;">❄️ Synchro 9</button>
             
             
             
@@ -417,7 +418,11 @@
         <div id="tab-comparaisons" style="display:none;">
             <!-- Contenu généré par afficherComparaisons() -->
         </div>
-        
+
+        <div id="tab-synchro9" style="display:none;">
+            <div id="synchro9-content"><!-- Contenu généré par afficherSynchro9() --></div>
+        </div>
+
         <div id="tab-classement" style="display:none;">
             <h2 style="color: #1e3c72; margin-bottom: 20px;">🏆 Season Rankings</h2>
             
@@ -844,7 +849,9 @@
         const DB_JUDGES = 'synchro_v2_judges';
         const safeStorage = localStorage;
         let jugesDB = [{"id":"katri_aalto_FIN","prenom":"Katri","nom":"Aalto","pays":"FIN"},{"id":"elizabeth_alexandre_AUS","prenom":"Elizabeth","nom":"Alexandre","pays":"AUS"},{"id":"pia_alhonen_FIN","prenom":"Pia","nom":"Alhonen","pays":"FIN"},{"id":"rebecca_andrew_AUS","prenom":"Rebecca","nom":"Andrew","pays":"AUS"},{"id":"kathy_anthony_AUS","prenom":"Kathy","nom":"Anthony","pays":"AUS"},{"id":"leigh_armstrong_AUS","prenom":"Leigh","nom":"Armstrong","pays":"AUS"},{"id":"christine_aroney_AUS","prenom":"Christine","nom":"Aroney","pays":"AUS"},{"id":"sandra_barker_GBR","prenom":"Sandra","nom":"Barker","pays":"GBR"},{"id":"jeanne_begej_NZL","prenom":"Jeanne","nom":"Begej","pays":"NZL"},{"id":"edoardo_bergamasco_ITA","prenom":"Edoardo","nom":"Bergamasco","pays":"ITA"},{"id":"jennifer_betts_CAN","prenom":"Jennifer","nom":"Betts","pays":"CAN"},{"id":"melissa_booth_NZL","prenom":"Melissa","nom":"Booth","pays":"NZL"},{"id":"andrew_bosco_CAN","prenom":"Andrew","nom":"Bosco","pays":"CAN"},{"id":"josephine_buyny_GER","prenom":"Josephine","nom":"Buyny","pays":"GER"},{"id":"josip_cerovac_CRO","prenom":"Josip","nom":"Cerovac","pays":"CRO"},{"id":"michela_cesaro_ITA","prenom":"Michela","nom":"Cesaro","pays":"ITA"},{"id":"sharon_charlton_AUS","prenom":"Sharon","nom":"Charlton","pays":"AUS"},{"id":"oceane_cheffre_FRA","prenom":"Oceane","nom":"Cheffre","pays":"FRA"},{"id":"ludwig_czoczek_GER","prenom":"Ludwig","nom":"Czoczek","pays":"GER"},{"id":"vadim_davidovich_BLR","prenom":"Vadim","nom":"Davidovich","pays":"BLR"},{"id":"deveny_deck_USA","prenom":"Deveny","nom":"Deck","pays":"USA"},{"id":"nathalie_delisle_CAN","prenom":"Nathalie","nom":"Delisle","pays":"CAN"},{"id":"rebecca_finder_USA","prenom":"Rebecca","nom":"Finder","pays":"USA"},{"id":"michelle_fitters-daleweij_NED","prenom":"Michelle","nom":"Fitters-daleweij","pays":"NED"},{"id":"cheryl_goldie_CAN","prenom":"Cheryl","nom":"Goldie","pays":"CAN"},{"id":"claire_gregory_GBR","prenom":"Claire","nom":"Gregory","pays":"GBR"},{"id":"rengin_gunaydin_TUR","prenom":"Rengin","nom":"Gunaydin","pays":"TUR"},{"id":"amanda_gustafsson azzopardi_SWE","prenom":"Amanda","nom":"Gustafsson Azzopardi","pays":"SWE"},{"id":"felicia_haining-miller_USA","prenom":"Felicia","nom":"Haining-Miller","pays":"USA"},{"id":"christine_harper_GBR","prenom":"Christine","nom":"Harper","pays":"GBR"},{"id":"anu_hemming-ristamäki_FIN","prenom":"Anu","nom":"Hemming-ristamäki","pays":"FIN"},{"id":"devon_hensel_USA","prenom":"Devon","nom":"Hensel","pays":"USA"},{"id":"aura_hilkamo_FIN","prenom":"Aura","nom":"Hilkamo","pays":"FIN"},{"id":"jessica_holland_GBR","prenom":"Jessica","nom":"Holland","pays":"GBR"},{"id":"marketa_horklova_CZE","prenom":"Marketa","nom":"Horklova","pays":"CZE"},{"id":"dora_horovitz_HUN","prenom":"Dora","nom":"Horovitz","pays":"HUN"},{"id":"lisa_insley_USA","prenom":"Lisa","nom":"Insley","pays":"USA"},{"id":"megan_jackson_USA","prenom":"Megan","nom":"Jackson","pays":"USA"},{"id":"christophe_jaillet_FRA","prenom":"Christophe","nom":"Jaillet","pays":"FRA"},{"id":"diane_kamagianis_CAN","prenom":"Diane","nom":"Kamagianis","pays":"CAN"},{"id":"eszter_katalin vesei_HUN","prenom":"Eszter","nom":"Katalin Vesei","pays":"HUN"},{"id":"lolita_katsora_BLR","prenom":"Lolita","nom":"Katsora","pays":"BLR"},{"id":"ekaterina_kilsyuk_BLR","prenom":"Ekaterina","nom":"Kilsyuk","pays":"BLR"},{"id":"marianna_kiviranta_FIN","prenom":"Marianna","nom":"Kiviranta","pays":"FIN"},{"id":"laura_korock_GER","prenom":"Laura","nom":"Korock","pays":"GER"},{"id":"tony_krahenbuhl_SUI","prenom":"Tony","nom":"Krahenbuhl","pays":"SUI"},{"id":"dann_krueger_USA","prenom":"Dann","nom":"Krueger","pays":"USA"},{"id":"hana_kuglerova_CZE","prenom":"Hana","nom":"Kuglerova","pays":"CZE"},{"id":"elena_lapkes_BLR","prenom":"Elena","nom":"Lapkes","pays":"BLR"},{"id":"denise_laplante_CAN","prenom":"Denise","nom":"Laplante","pays":"CAN"},{"id":"varpu_lappalainen_FIN","prenom":"Varpu","nom":"Lappalainen","pays":"FIN"},{"id":"tiffant_liu_CHN","prenom":"Tiffant","nom":"Liu","pays":"CHN"},{"id":"edita_lukic_CRO","prenom":"Edita","nom":"Lukic","pays":"CRO"},{"id":"rhiannon_luo_AUS","prenom":"Rhiannon","nom":"Luo","pays":"AUS"},{"id":"ere_lusti_EST","prenom":"Ere","nom":"Lusti","pays":"EST"},{"id":"mimmi_lyrstrand_SWE","prenom":"Mimmi","nom":"Lyrstrand","pays":"SWE"},{"id":"mami_maeda_JPN","prenom":"Mami","nom":"Maeda","pays":"JPN"},{"id":"connor_mciver_NZL","prenom":"Connor","nom":"McIver","pays":"NZL"},{"id":"jovana_mitrovic_SRB","prenom":"Jovana","nom":"Mitrovic","pays":"SRB"},{"id":"susan_morriss_CAN","prenom":"Susan","nom":"Morriss","pays":"CAN"},{"id":"christine_mueller_SUI","prenom":"Christine","nom":"Mueller","pays":"SUI"},{"id":"moa_norman_SWE","prenom":"Moa","nom":"Norman","pays":"SWE"},{"id":"colette_nygren_USA","prenom":"Colette","nom":"Nygren","pays":"USA"},{"id":"anna_nylen_SWE","prenom":"Anna","nom":"Nylen","pays":"SWE"},{"id":"andrea_okeefe_CAN","prenom":"Andrea","nom":"O'Keefe","pays":"CAN"},{"id":"anna_otterström_SWE","prenom":"Anna","nom":"Otterström","pays":"SWE"},{"id":"itir_ozinanir sarihan_TUR","prenom":"Itir","nom":"Ozinanir Sarihan","pays":"TUR"},{"id":"miriam_palange_ITA","prenom":"Miriam","nom":"Palange","pays":"ITA"},{"id":"daren_patterson_USA","prenom":"Daren","nom":"Patterson","pays":"USA"},{"id":"richard_perez_USA","prenom":"Richard","nom":"Perez","pays":"USA"},{"id":"josette_perreault_CAN","prenom":"Josette","nom":"Perreault","pays":"CAN"},{"id":"ksenia_petrova_EST","prenom":"Ksenia","nom":"Petrova","pays":"EST"},{"id":"natacha_pontonnier_FRA","prenom":"Natacha","nom":"Pontonnier","pays":"FRA"},{"id":"kate du_preez_AUS","prenom":"Kate du","nom":"Preez","pays":"AUS"},{"id":"rachel_ramsay_AUS","prenom":"Rachel","nom":"Ramsay","pays":"AUS"},{"id":"alexandra_reataza-svard_SWE","prenom":"Alexandra","nom":"Reataza-svard","pays":"SWE"},{"id":"katja_repo_FIN","prenom":"Katja","nom":"Repo","pays":"FIN"},{"id":"peter_rittmann_GER","prenom":"Peter","nom":"Rittmann","pays":"GER"},{"id":"laura_robertson binder_CAN","prenom":"Laura","nom":"Robertson Binder","pays":"CAN"},{"id":"christelle_roos_SUI","prenom":"Christelle","nom":"Roos","pays":"SUI"},{"id":"alison_ryan_AUS","prenom":"Alison","nom":"Ryan","pays":"AUS"},{"id":"marielle_sartre_FRA","prenom":"Marielle","nom":"Sartre","pays":"FRA"},{"id":"adrienn_schadenbauer_AUT","prenom":"Adrienn","nom":"Schadenbauer","pays":"AUT"},{"id":"chelsey_schaffel_CAN","prenom":"Chelsey","nom":"Schaffel","pays":"CAN"},{"id":"ekaterina_serova_BLR","prenom":"Ekaterina","nom":"Serova","pays":"BLR"},{"id":"karin_sherr_USA","prenom":"Karin","nom":"Sherr","pays":"USA"},{"id":"ursula_stahl_AUT","prenom":"Ursula","nom":"Stahl","pays":"AUT"},{"id":"rezija_stepka_LAT","prenom":"Rezija","nom":"Stepka","pays":"LAT"},{"id":"katarzyna_szawarejko_POL","prenom":"Katarzyna","nom":"Szawarejko","pays":"POL"},{"id":"natalia_szczesna_POL","prenom":"Natalia","nom":"Szczesna","pays":"POL"},{"id":"gale_tanger_USA","prenom":"Gale","nom":"Tanger","pays":"USA"},{"id":"laura_thompson_NZL","prenom":"Laura","nom":"Thompson","pays":"NZL"},{"id":"walter_toigo_ITA","prenom":"Walter","nom":"Toigo","pays":"ITA"},{"id":"tuija_toivakainen_FIN","prenom":"Tuija","nom":"Toivakainen","pays":"FIN"},{"id":"aleksandra_tsurilova_EST","prenom":"Aleksandra","nom":"Tsurilova","pays":"EST"},{"id":"cenap mengü_tuncay_TUR","prenom":"Cenap Mengü","nom":"Tuncay","pays":"TUR"},{"id":"olga_uvazhanaya_BLR","prenom":"O'lga","nom":"Uvazhanaya","pays":"BLR"},{"id":"anna_vaalasranta_FIN","prenom":"Anna","nom":"Vaalasranta","pays":"FIN"},{"id":"karina_vazikka_EST","prenom":"Karina","nom":"VAZIKKA","pays":"EST"},{"id":"eszter katalin_vesei_HUN","prenom":"Eszter Katalin","nom":"Vesei","pays":"HUN"},{"id":"pauliina_vickholm_FIN","prenom":"Pauliina","nom":"Vickholm","pays":"FIN"},{"id":"milla_vihavainen-kiuru_FIN","prenom":"Milla","nom":"Vihavainen-kiuru","pays":"FIN"},{"id":"jade_watters_AUS","prenom":"Jade","nom":"Watters","pays":"AUS"},{"id":"emma_wikberg_SWE","prenom":"Emma","nom":"Wikberg","pays":"SWE"},{"id":"sandra_williamson-leadley_NZL","prenom":"Sandra","nom":"Williamson-Leadley","pays":"NZL"},{"id":"alistair_wilson_GBR","prenom":"Alistair","nom":"Wilson","pays":"GBR"},{"id":"karen_wolanchuck_USA","prenom":"Karen","nom":"Wolanchuck","pays":"USA"},{"id":"sabrina_wong_CAN","prenom":"Sabrina","nom":"Wong","pays":"CAN"},{"id":"ilya_yuhimuk_BLR","prenom":"Il'ya","nom":"Yuhimuk","pays":"BLR"},{"id":"katerina_zemanova_CZE","prenom":"Katerina","nom":"Zemanova","pays":"CZE"},{"id":"paula_ziegler_USA","prenom":"Paula","nom":"Ziegler","pays":"USA"},{"id":"jennifer_newton_AUS","prenom":"Jennifer","nom":"Newton","pays":"AUS"},{"id":"irina_ilina_BLR","prenom":"Irina","nom":"Il'ina","pays":"BLR"},{"id":"nastassia_hrybko_BLR","prenom":"Nastassia","nom":"Hrybko","pays":"BLR"},{"id":"jan_gardner_AUS","prenom":"Jan","nom":"Gardner","pays":"AUS"},{"id":"rebecca_wells_AUS","prenom":"Rebecca","nom":"Wells","pays":"AUS"},{"id":"elisabetta_boschetto_ITA","prenom":"Elisabetta","nom":"Boschetto","pays":"ITA"},{"id":"noemi_stipkovits_HUN","prenom":"Noemi","nom":"Stipkovits","pays":"HUN"},{"id":"anna_tarkkala-hellström_FIN","prenom":"Anna","nom":"Tarkkala-Hellström","pays":"FIN"},{"id":"aleksandra_samersova_EST","prenom":"Aleksandra","nom":"Samersova","pays":"EST"},{"id":"karina_vazika_EST","prenom":"Karina","nom":"Vazika","pays":"EST"},{"id":"rebecca_andrews_NZL","prenom":"Rebecca","nom":"Andrews","pays":"NZL"},{"id":"mariya_poskachey_RUS","prenom":"Mariya","nom":"Poskachey","pays":"RUS"},{"id":"natalya_govenko_RUS","prenom":"Natalya","nom":"Govenko","pays":"RUS"},{"id":"anna_shkurday_RUS","prenom":"Anna","nom":"Shkurday","pays":"RUS"},{"id":"nikita_logachev_RUS","prenom":"Nikita","nom":"Logachev","pays":"RUS"},{"id":"olga_kolchanova_RUS","prenom":"Olga","nom":"Kolchanova","pays":"RUS"},{"id":"natalya_bogush_RUS","prenom":"Natalya","nom":"Bogush","pays":"RUS"},{"id":"arina_chichkova_RUS","prenom":"Arina","nom":"Chichkova","pays":"RUS"},{"id":"tatyana_sudiyarova_RUS","prenom":"Tatyana","nom":"Sudiyarova","pays":"RUS"},{"id":"anna_negasheva_RUS","prenom":"Anna","nom":"Negasheva","pays":"RUS"},{"id":"hannele_alanen_FIN","prenom":"Hannele","nom":"Alanen","pays":"FIN"},{"id":"tony_krahenbul_SUI","prenom":"Tony","nom":"Krahenbul","pays":"SUI"},{"id":"karen_wolanchuk_USA","prenom":"Karen","nom":"Wolanchuk","pays":"USA"},{"id":"natalia_szczensa_POL","prenom":"Natalia","nom":"Szczensa","pays":"POL"},{"id":"florence_goetz_FRA","prenom":"Florence","nom":"Goetz","pays":"FRA"},{"id":"sandrine_peizerat_FRA","prenom":"Sandrine","nom":"Peizerat","pays":"FRA"},{"id":"anna_sörensson_SWE","prenom":"Anna","nom":"Sörensson","pays":"SWE"},{"id":"tiziana_miorini_ITA","prenom":"Tiziana","nom":"Miorini","pays":"ITA"},{"id":"marco_cicala_ITA","prenom":"Marco","nom":"Cicala","pays":"ITA"},{"id":"isabelle_cuerrier-picard_CAN","prenom":"Isabelle","nom":"Cuerrier-Picard","pays":"CAN"},{"id":"hélène_tessier-guay_CAN","prenom":"Hélène","nom":"Tessier-Guay","pays":"CAN"},{"id":"chantal_drapeau_CAN","prenom":"Chantal","nom":"Drapeau","pays":"CAN"},{"id":"isabelle_paris_CAN","prenom":"Isabelle","nom":"Paris","pays":"CAN"},{"id":"sandra_moretti_CAN","prenom":"Sandra","nom":"Moretti","pays":"CAN"},{"id":"laura_mclellan_CAN","prenom":"Laura","nom":"McLellan","pays":"CAN"},{"id":"cherisse_woonsam_CAN","prenom":"Cherisse","nom":"Woonsam","pays":"CAN"},{"id":"kristyn_hick_CAN","prenom":"Kristyn","nom":"Hick","pays":"CAN"},{"id":"michelle_woll_CAN","prenom":"Michelle","nom":"Woll","pays":"CAN"},{"id":"shellee_niznik_CAN","prenom":"Shellee","nom":"Niznik","pays":"CAN"},{"id":"ameliya_korbut_BLR","prenom":"Ameliya","nom":"Korbut","pays":"BLR"},{"id":"tuula_kaukonen_FIN","prenom":"Tuula","nom":"Kaukonen","pays":"FIN"},{"id":"iiris_nuutinen_FIN","prenom":"Iiris","nom":"Nuutinen","pays":"FIN"},{"id":"elise_salpio_FIN","prenom":"Elise","nom":"Salpio","pays":"FIN"},{"id":"ekaterina_homchenko_BLR","prenom":"Ekaterina","nom":"Homchenko","pays":"BLR"},{"id":"viktoriya_lukyanova_BLR","prenom":"Viktoriya","nom":"Luk'yanova","pays":"BLR"}];
-        
+
+        let synchro9Data = [{"id":"1770193211192.9119","nom":"Fall Classic","ville":"Irvine","pays":"USA","date":"7-9 Nov 2026","saison":"2627","categories":{"Senior":{"startingRound":[{"rang":1,"nom":"Jingu Ice Messengers","nation":"JPN","score":70.51},{"rang":2,"nom":"Haydenettes","nation":"USA","score":69.32},{"rang":3,"nom":"Sisteria","nation":"FIN","score":66.32},{"rang":4,"nom":"Farna","nation":"JPN","score":64.65},{"rang":5,"nom":"Skyliners","nation":"USA","score":61.93},{"rang":6,"nom":"Ice Fire","nation":"POL","score":59.89}],"semis":[{"label":"Semi-final 1 (seed 1 vs 4)","a":{"nom":"Jingu Ice Messengers","nation":"JPN","score":71.84},"b":{"nom":"Farna","nation":"JPN","score":64.84}},{"label":"Semi-final 2 (seed 2 vs 3)","a":{"nom":"Haydenettes","nation":"USA","score":65.56},"b":{"nom":"Sisteria","nation":"FIN","score":71.18}}],"finals":[{"type":"gold","a":{"nom":"Jingu Ice Messengers","nation":"JPN","score":66.47},"b":{"nom":"Sisteria","nation":"FIN","score":58.62}},{"type":"bronze","a":{"nom":"Haydenettes","nation":"USA","score":67.75},"b":{"nom":"Farna","nation":"JPN","score":65.96}},{"type":"5-6","a":{"nom":"Skyliners","nation":"USA","score":65.89},"b":{"nom":"Ice Fire","nation":"POL","score":62.15}}],"classement":[{"rang":1,"nom":"Jingu Ice Messengers","nation":"JPN","score":66.47},{"rang":2,"nom":"Sisteria","nation":"FIN","score":58.62},{"rang":3,"nom":"Haydenettes","nation":"USA","score":67.75},{"rang":4,"nom":"Farna","nation":"JPN","score":65.96},{"rang":5,"nom":"Skyliners","nation":"USA","score":65.89},{"rang":6,"nom":"Ice Fire","nation":"POL","score":62.15}]},"Junior":{"startingRound":[{"rang":1,"nom":"Teams Elite","nation":"USA","score":67.76},{"rang":2,"nom":"Lexettes","nation":"USA","score":61.83},{"rang":3,"nom":"Jingu Ice Messengers","nation":"JPN","score":61.28},{"rang":4,"nom":"Ice Fire","nation":"POL","score":60.12},{"rang":5,"nom":"Farna","nation":"JPN","score":58.35},{"rang":6,"nom":"UTE","nation":"HUN","score":40.83}],"semis":[{"label":"Semi-final 1 (seed 1 vs 4)","a":{"nom":"Teams Elite","nation":"USA","score":66.39},"b":{"nom":"Ice Fire","nation":"POL","score":52.48}},{"label":"Semi-final 2 (seed 2 vs 3)","a":{"nom":"Lexettes","nation":"USA","score":64.82},"b":{"nom":"Jingu Ice Messengers","nation":"JPN","score":51.52}}],"finals":[{"type":"gold","a":{"nom":"Teams Elite","nation":"USA","score":74.0},"b":{"nom":"Lexettes","nation":"USA","score":62.53}},{"type":"bronze","a":{"nom":"Jingu Ice Messengers","nation":"JPN","score":61.34},"b":{"nom":"Ice Fire","nation":"POL","score":61.31}},{"type":"5-6","a":{"nom":"Farna","nation":"JPN","score":51.59},"b":{"nom":"UTE","nation":"HUN","score":38.45}}],"classement":[{"rang":1,"nom":"Teams Elite","nation":"USA","score":74.0},{"rang":2,"nom":"Lexettes","nation":"USA","score":62.53},{"rang":3,"nom":"Jingu Ice Messengers","nation":"JPN","score":61.34},{"rang":4,"nom":"Ice Fire","nation":"POL","score":61.31},{"rang":5,"nom":"Farna","nation":"JPN","score":51.59},{"rang":6,"nom":"UTE","nation":"HUN","score":38.45}]}}}];
+
         // Global debug log - disponible partout (uploadPDF le surcharge avec affichage UI)
         if (typeof window.debugLog !== 'function') {
             window.debugLog = function(msg) { console.log(msg); };
@@ -6974,9 +6981,191 @@ if (rang === 1) rankBadge = rang;
             </div>`;
         }
 
+        // ===================== SYNCHRO 9 =====================
+        let _s9comp = 0;
+        let _s9cat = 'Senior';
+        const S9_ISO = {USA:'US',CAN:'CA',JPN:'JP',FIN:'FI',SWE:'SE',GER:'DE',ITA:'IT',FRA:'FR',GBR:'GB',NED:'NL',AUS:'AU',SUI:'CH',AUT:'AT',TUR:'TR',ESP:'ES',POL:'PL',HUN:'HU',CZE:'CZ',EST:'EE',LAT:'LV',RUS:'RU',KOR:'KR',NOR:'NO',DEN:'DK',SVK:'SK',SLO:'SI'};
+        function s9flag(ioc){ if(!ioc) return ''; const iso=S9_ISO[ioc]; if(!iso||iso.length!==2) return ''; return String.fromCodePoint(...[...iso].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)); }
+        let _s9seg = 'final';
+        function s9setComp(i){ _s9comp=i; afficherSynchro9(); }
+        function s9setCat(c){ _s9cat=c; _s9seg='final'; afficherSynchro9(); }
+        function s9setSeg(s){ _s9seg=s; afficherSynchro9(); }
+
+        function s9bracketSVG(c){
+            const F = s9flag;
+            const sr = c.startingRound;                 // classé 1..6
+            const seedOf = {}; sr.forEach(t=> seedOf[t.nom]=t.rang);
+            const gold = c.finals.find(f=>f.type==='gold');
+            const bronze = c.finals.find(f=>f.type==='bronze');
+            const five = c.finals.find(f=>f.type==='5-6');
+            const esc = s=> String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            const PAD=16, W1=232, W=220, RH=34, HEAD=24, COLGAP=46;
+            const boxH = 2*RH;
+            const col1 = PAD, col2 = col1 + W1 + COLGAP, col3 = col2 + W + COLGAP;
+            const totalW = col3 + W + PAD;
+            const parts = [];
+            const cy = (y,i)=> y + HEAD + i*RH + RH/2;
+
+            function teamRow(x,w,cyc,slot,nom,nation,score,win){
+                if(win) parts.push(`<rect x="${x+3}" y="${cyc-RH/2+3}" width="${w-6}" height="${RH-6}" rx="9" fill="#2fbd6e" fill-opacity="0.17"/>`);
+                parts.push(`<text x="${x+15}" y="${cyc+5}" font-size="12.5" text-anchor="middle">${slot}</text>`);
+                parts.push(`<text x="${x+31}" y="${cyc+6}" font-size="16">${F(nation)||'🏳️'}</text>`);
+                const nf = nom.length>18?9.5:(nom.length>15?10.5:12);
+                parts.push(`<text x="${x+52}" y="${cyc+5}" font-size="${nf}" font-weight="${win?800:600}" fill="#eceaf6">${esc(nom)}${win?' ✓':''}</text>`);
+                parts.push(`<text x="${x+w-10}" y="${cyc+5}" font-size="12.5" font-weight="800" fill="${win?'#5ef0a8':'#b9b2da'}" text-anchor="end">${score.toFixed(2)}</text>`);
+            }
+            function boxFrame(x,y,w,label,rows){
+                parts.push(`<text x="${x}" y="${y+14}" font-size="10.5" font-weight="800" fill="#9a92c0" style="text-transform:uppercase;letter-spacing:.4px">${esc(label)}</text>`);
+                parts.push(`<rect x="${x}" y="${y+HEAD}" width="${w}" height="${rows*RH}" rx="12" fill="#191338" stroke="#2f2663" stroke-width="1.5"/>`);
+                for(let i=1;i<rows;i++) parts.push(`<line x1="${x+12}" y1="${y+HEAD+i*RH}" x2="${x+w-12}" y2="${y+HEAD+i*RH}" stroke="#2a2156" stroke-width="1"/>`);
+            }
+            function conn(sx,sy,tx,ty,color,wdt,vx){
+                vx = (vx==null) ? (sx+tx)/2 : vx;
+                parts.push(`<path d="M ${sx} ${sy} H ${vx} V ${ty} H ${tx}" fill="none" stroke="${color}" stroke-width="${wdt}" stroke-linecap="round" stroke-linejoin="round"/>`);
+                parts.push(`<circle cx="${sx}" cy="${sy}" r="3" fill="${color}"/>`);
+            }
+
+            // positions verticales
+            const srY=18;
+            const srCy = i => cy(srY,i);
+            const srBottom = srY + HEAD + 6*RH;
+            const sf1Y=28, sf2Y=sf1Y+HEAD+boxH+24;
+            const goldY=60, bronzeY=goldY+HEAD+boxH+28, fiveY=bronzeY+HEAD+boxH+28;
+            const totalH = Math.max(srBottom, sf2Y+HEAD+boxH, fiveY+HEAD+boxH) + 18;
+
+            // couleurs par duel : demie 1 = bleu, demie 2 = ambre, 5-6 = violet ; vers Final = or, vers Bronze = bronze
+            const C_SF1='#5b8cff', C_SF2='#ffb84d', C_56='#c084fc', C_GOLD='#ffd21f', C_BRONZE='#c77434';
+            const srRightX = col1 + W1;
+            const feedC=(nom,tx,ty,col,vx)=> conn(srRightX, srCy(seedOf[nom]-1), tx, ty, col, 2.2, vx);
+            // SR -> demie 1 (bleu) et demie 2 (ambre)
+            feedC(c.semis[0].a.nom, col2, cy(sf1Y,0), C_SF1, srRightX+20); feedC(c.semis[0].b.nom, col2, cy(sf1Y,1), C_SF1, srRightX+20);
+            feedC(c.semis[1].a.nom, col2, cy(sf2Y,0), C_SF2, srRightX+32); feedC(c.semis[1].b.nom, col2, cy(sf2Y,1), C_SF2, srRightX+32);
+            // SR -> placement 5-6 (violet) : les deux se rejoignent en un seul tronc, qui contourne les demies, puis se sépare à la fin
+            function merge56(sx,y5,y6,tx,ty0,ty1,color){
+                const vx1=sx+12, vx2=tx-16, ty=(ty0+ty1)/2;
+                const d=`M ${sx} ${y5} H ${vx1} M ${sx} ${y6} H ${vx1} M ${vx1} ${y5} V ${ty} H ${vx2} M ${vx2} ${ty0} V ${ty1} M ${vx2} ${ty0} H ${tx} M ${vx2} ${ty1} H ${tx}`;
+                parts.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`);
+                parts.push(`<circle cx="${sx}" cy="${y5}" r="3" fill="${color}"/><circle cx="${sx}" cy="${y6}" r="3" fill="${color}"/>`);
+            }
+            merge56(srRightX, srCy(seedOf[five.a.nom]-1), srCy(seedOf[five.b.nom]-1), col3, cy(fiveY,0), cy(fiveY,1), C_56);
+            // demies -> finales : vers la Final = doré, vers la Bronze final = bronze
+            const sfRight={};
+            [[c.semis[0],sf1Y],[c.semis[1],sf2Y]].forEach(pr=>{ const d=pr[0],y=pr[1]; [d.a,d.b].forEach((t,i)=> sfRight[t.nom]={x:col2+W,y:cy(y,i)}); });
+            [gold.a,gold.b].forEach((t,i)=>{ const s=sfRight[t.nom]; if(s) conn(s.x,s.y,col3,cy(goldY,i),C_GOLD,2.5,col2+W+12); });
+            [bronze.a,bronze.b].forEach((t,i)=>{ const s=sfRight[t.nom]; if(s) conn(s.x,s.y,col3,cy(bronzeY,i),C_BRONZE,2.5,col2+W+26); });
+
+            // boîtes
+            boxFrame(col1, srY, W1, 'Starting round', 6);
+            sr.forEach((t,i)=> teamRow(col1, W1, srCy(i), `<tspan fill="#8b7fe8" font-weight="800">${t.rang}</tspan>`, t.nom, t.nation, t.score, false));
+            function duelBox(x,y,label,d,slotFn){
+                const aw=d.a.score>=d.b.score;
+                boxFrame(x,y,W,label,2);
+                teamRow(x,W,cy(y,0),slotFn(0,aw), d.a.nom,d.a.nation,d.a.score, aw);
+                teamRow(x,W,cy(y,1),slotFn(1,!aw), d.b.nom,d.b.nation,d.b.score, !aw);
+            }
+            const seedS=(d)=>(i)=>`<tspan fill="#9a92c0" font-weight="800">${seedOf[[d.a,d.b][i].nom]}</tspan>`;
+            duelBox(col2,sf1Y,'Semi-final 1',c.semis[0],seedS(c.semis[0]));
+            duelBox(col2,sf2Y,'Semi-final 2',c.semis[1],seedS(c.semis[1]));
+            duelBox(col3,goldY,'Final',gold,(i,win)=>win?'🥇':'🥈');
+            duelBox(col3,bronzeY,'Bronze final',bronze,(i,win)=>win?'🥉':'<tspan fill="#9a92c0" font-weight="800">4</tspan>');
+            duelBox(col3,fiveY,'Placement 5–6',five,(i,win)=>`<tspan fill="#9a92c0" font-weight="800">${win?5:6}</tspan>`);
+
+            return `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit;display:block;">${parts.join('')}</svg>`;
+        }
+
+        function s9standingsTable(c){
+            const seg=_s9seg;
+            const byName={};
+            c.startingRound.forEach(t=> byName[t.nom]={nom:t.nom,nation:t.nation,seed:t.rang,sr:t.score,sf:null,fr:null,rank:null});
+            c.semis.forEach(d=>[d.a,d.b].forEach(t=>{ if(byName[t.nom]) byName[t.nom].sf=t.score; }));
+            c.finals.forEach(f=>[f.a,f.b].forEach(t=>{ if(byName[t.nom]) byName[t.nom].fr=t.score; }));
+            c.classement.forEach(t=>{ if(byName[t.nom]) byName[t.nom].rank=t.rang; });
+            const teams=Object.values(byName);
+            let rows;
+            if(seg==='sr') rows=teams.slice().sort((a,b)=>b.sr-a.sr);
+            else if(seg==='fr') rows=teams.slice().sort((a,b)=>b.fr-a.fr);
+            else if(seg==='sf') rows=teams.slice().sort((a,b)=>(b.sf==null?-1:b.sf)-(a.sf==null?-1:a.sf));
+            else rows=teams.slice().sort((a,b)=>a.rank-b.rank);
+            const medal=['🥇','🥈','🥉'];
+            const pills=[['final','Final standings'],['sr','Starting round'],['sf','Semi-final'],['fr','Final round']];
+            const pillBar=`<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;">`+
+                pills.map(p=>`<button onclick="s9setSeg('${p[0]}')" style="padding:7px 14px;border-radius:20px;cursor:pointer;font-weight:700;font-size:.82em;border:1.5px solid ${seg===p[0]?'#ff5abe':'#2f2663'};background:${seg===p[0]?'#ff5abe':'rgba(255,255,255,0.04)'};color:${seg===p[0]?'#140a26':'#b9b2da'};">${p[1]}</button>`).join('')+`</div>`;
+            const hd=(key,lbl)=>`<th onclick="s9setSeg('${key}')" style="cursor:pointer;padding:8px 10px;text-align:right;font-size:.72em;text-transform:uppercase;letter-spacing:.3px;color:${seg===key?'#ff5abe':'#9a92c0'};">${lbl}</th>`;
+            const cell=(key,val)=>{
+                const active=seg===key;
+                const txt=(val==null)?'<span style="color:#5a5480;">—</span>':val.toFixed(2);
+                return `<td style="padding:9px 10px;text-align:right;font-weight:${active?800:600};color:${active?'#fff':'#b9b2da'};background:${active?'rgba(255,90,190,0.12)':'transparent'};">${txt}</td>`;
+            };
+            const sty=`<style>#synchro9-content .s9tbl,#synchro9-content .s9tbl thead,#synchro9-content .s9tbl tbody,#synchro9-content .s9tbl tr{background:transparent;}#synchro9-content .s9tbl td{border-bottom:none;}#synchro9-content .s9tbl th{border:none;}</style>`;
+            let html=sty+pillBar+`<div style="overflow-x:auto;"><table class="s9tbl" style="width:100%;border-collapse:collapse;min-width:420px;background:transparent;">
+                <thead><tr style="border-bottom:2px solid #2a2156;">
+                    <th style="padding:8px 10px;text-align:left;font-size:.72em;color:#9a92c0;text-transform:uppercase;">#</th>
+                    <th style="padding:8px 10px;text-align:left;font-size:.72em;color:#9a92c0;text-transform:uppercase;">Team</th>
+                    ${hd('sr','SR')}${hd('sf','SF')}${hd('fr','FR')}
+                </tr></thead><tbody>`;
+            rows.forEach((t,i)=>{
+                const noScore = seg==='sf' && t.sf==null;
+                const pos = noScore ? '<span style="color:#5a5480;">–</span>' : (seg==='final' ? (t.rank<=3?medal[t.rank-1]:t.rank) : (i+1));
+                html+=`<tr style="border-bottom:1px solid #201a46;">
+                    <td style="padding:9px 10px;font-weight:800;color:#cfc9ea;width:30px;text-align:center;">${pos}</td>
+                    <td style="padding:9px 10px;white-space:nowrap;text-align:left;"><span style="font-size:1.15em;margin-right:7px;">${s9flag(t.nation)||'🏳️'}</span><span style="font-weight:700;color:#eceaf6;">${t.nom}</span></td>
+                    ${cell('sr',t.sr)}${cell('sf',t.sf)}${cell('fr',t.fr)}
+                </tr>`;
+            });
+            html+=`</tbody></table></div>
+                <div style="font-size:.76em;color:#9a92c0;margin-top:8px;">SR = starting round · SF = semi-final · FR = final round. Tap a segment to re-rank.</div>`;
+            return html;
+        }
+
+        function afficherSynchro9(){
+            const host = document.getElementById('synchro9-content');
+            if(!host) return;
+            const intro = `<div style="background:linear-gradient(135deg,#2a1150 0%,#45175f 55%,#6b1c63 100%);border:1px solid #3a2060;color:#fff;padding:22px 20px;border-radius:16px;margin-bottom:18px;">
+                <div style="font-size:1.9em;font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,#ff5abe,#06b6d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">❄️ Synchro 9</div>
+                <div style="color:#d7d2ef;margin-top:6px;font-size:.95em;line-height:1.5;max-width:640px;">
+                    The new 9-skater format: a <strong style="color:#fff;">starting round</strong> seeds the teams, the top&nbsp;4 advance to <strong style="color:#fff;">cross semi-finals</strong> (1&nbsp;v&nbsp;4, 2&nbsp;v&nbsp;3), then head-to-head <strong style="color:#fff;">finals</strong> decide every placement. Only the duels count — not the starting score.
+                </div></div>`;
+            const wrap = (inner)=> `<div style="background:radial-gradient(1200px 700px at 50% -8%,#1a1046 0,#0b0620 60%);border:1px solid #241b52;border-radius:18px;padding:18px 16px 22px;">${inner}</div>`;
+            if(!Array.isArray(synchro9Data) || synchro9Data.length===0){
+                host.innerHTML = wrap(intro + `<div style="color:#b9b2da;padding:8px 2px;">No Synchro 9 results yet.</div>`);
+                return;
+            }
+            if(_s9comp>=synchro9Data.length) _s9comp=0;
+            const ev = synchro9Data[_s9comp];
+            const cats = Object.keys(ev.categories||{});
+            if(!cats.includes(_s9cat)) _s9cat = cats[0];
+            const c = ev.categories[_s9cat];
+
+            // ---- sélecteur de compétition (si plusieurs) ----
+            let compSel = '';
+            if(synchro9Data.length>1){
+                compSel = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">` +
+                    synchro9Data.map((e,i)=>`<button onclick="s9setComp(${i})" style="padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9em;border:1.5px solid ${i===_s9comp?'#ff5abe':'#2f2663'};background:${i===_s9comp?'#ff5abe':'rgba(255,255,255,0.04)'};color:${i===_s9comp?'#140a26':'#b9b2da'};">${s9flag(e.pays)} ${e.nom}</button>`).join('') + `</div>`;
+            }
+            // ---- en-tête event ----
+            const header = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+                <div><div style="font-size:1.4em;font-weight:800;color:#eceaf6;">${s9flag(ev.pays)} ${ev.nom}</div>
+                     <div style="color:#9a92c0;font-size:.9em;">${ev.ville}, ${ev.pays} · ${ev.date}</div></div></div>`;
+            // ---- pills catégorie ----
+            const catPills = `<div style="display:flex;gap:8px;margin-bottom:22px;">` +
+                cats.map(k=>`<button onclick="s9setCat('${k}')" style="padding:9px 20px;border-radius:22px;cursor:pointer;font-weight:700;font-size:.95em;border:1.5px solid ${k===_s9cat?'#6d5df6':'#2f2663'};background:${k===_s9cat?'#6d5df6':'rgba(255,255,255,0.04)'};color:${k===_s9cat?'#fff':'#b9b2da'};">${k}</button>`).join('') + `</div>`;
+
+            // ---- bracket (élément principal) ----
+            const svgBracket = `<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;">${s9bracketSVG(c)}</div>`;
+            const bracket = `<div style="margin-bottom:26px;">
+                <div style="font-size:1.05em;font-weight:800;color:#eceaf6;margin-bottom:14px;">🗺️ Bracket — Road to the Title</div>
+                ${svgBracket}</div>`;
+            // ---- classement (triable par segment) ----
+            const standings = `<div style="margin-bottom:4px;">
+                <div style="font-size:1.05em;font-weight:800;color:#eceaf6;margin-bottom:12px;">🏆 Standings</div>
+                ${s9standingsTable(c)}</div>`;
+
+            host.innerHTML = wrap(intro + compSel + header + catPills + bracket + standings);
+        }
+
         function switchTab(tab) {
             // Masquer tous les onglets
-            const allTabs = ['classement', 'comparaisons', 'statistiques', 'settings', 'judges', 'judges-public', 'ideal', 'simulation', 'calendrier'];
+            const allTabs = ['classement', 'comparaisons', 'statistiques', 'synchro9', 'settings', 'judges', 'judges-public', 'ideal', 'simulation', 'calendrier'];
             allTabs.forEach(tabName => {
                 const el = document.getElementById('tab-' + tabName);
                 if (el) el.style.display = 'none';
@@ -6993,6 +7182,8 @@ if (rang === 1) rankBadge = rang;
                 afficherComparaisons();
             } else if (tab === 'statistiques') {
                 afficherStatistiques();
+            } else if (tab === 'synchro9') {
+                afficherSynchro9();
             } else if (tab === 'settings') {
                 if (typeof afficherGestionEquipes === 'function') afficherGestionEquipes();
                 if (typeof editeurInit === 'function') editeurInit();
