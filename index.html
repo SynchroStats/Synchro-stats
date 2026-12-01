@@ -7246,6 +7246,43 @@ if (rang === 1) rankBadge = rang;
             return h;
         }
 
+        // Stats de saison : meilleurs scores par segment (SR / SF / FR), sur toutes les compètes Synchro 9.
+        function s9seasonView(cat){
+            const pools={SR:[],SF:[],FR:[]};
+            (synchro9Data||[]).forEach(ev=>{
+                const c=ev.categories[cat]; if(!c) return; const tag=ev.nom;
+                if(c.format==='groups'){
+                    const gseg=(c.segments||[]).find(s=>s.mode==='groups'); const code=(gseg&&pools[gseg.code])?gseg.code:'SR';
+                    (c.groups||[]).forEach(g=>g.teams.forEach(t=>{ if(t.score!=null) pools[code].push({nom:t.nom,nation:t.nation,score:t.score,comp:tag}); }));
+                    (c.battles||[]).forEach(b=>b.teams.forEach(t=>{ if(t.score!=null) pools.FR.push({nom:t.nom,nation:t.nation,score:t.score,comp:tag}); }));
+                } else {
+                    (c.startingRound||[]).forEach(t=>{ if(t.score!=null) pools.SR.push({nom:t.nom,nation:t.nation,score:t.score,comp:tag}); });
+                    (c.semis||[]).forEach(d=>[d.a,d.b].forEach(t=>{ if(t.score!=null) pools.SF.push({nom:t.nom,nation:t.nation,score:t.score,comp:tag}); }));
+                    (c.finals||[]).forEach(f=>[f.a,f.b].forEach(t=>{ if(t.score!=null) pools.FR.push({nom:t.nom,nation:t.nation,score:t.score,comp:tag}); }));
+                }
+            });
+            const segs=[['SR','Starting round','#4a9eff'],['SF','Semi-final','#ffb020'],['FR','Final round','#ff5abe']];
+            let h=`<div style="font-size:.88em;color:#9a92c0;margin-bottom:16px;line-height:1.5;max-width:680px;">Best scores of the season by segment, across every Synchro 9 event. SR = starting round · SF = semi-final · FR = final round.</div>`;
+            h+=`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">`;
+            segs.forEach(([code,label,col])=>{
+                const rows=pools[code].slice().sort((a,b)=>b.score-a.score).slice(0,8);
+                h+=`<div style="flex:1;min-width:290px;"><div style="font-size:.78em;font-weight:800;color:${col};margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;">${label}</div>`;
+                if(!rows.length){ h+=`<div style="color:#5a5480;font-size:.85em;padding:6px 2px;">No scores yet</div>`; }
+                rows.forEach((t,i)=>{ const top=i===0;
+                    h+=`<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border-radius:11px;background:rgba(255,255,255,0.03);border:1px solid ${top?col:'#241b52'};">
+                        <div style="width:18px;text-align:center;font-weight:800;color:${top?col:'#8b7fe8'};">${i+1}</div>
+                        <div style="font-size:1.15em;">${s9flag(t.nation)||'🏳️'}</div>
+                        <div style="flex:1;min-width:0;"><div style="font-weight:700;color:#eceaf6;font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.nom}</div>
+                            <div style="font-size:.68em;color:#9a92c0;">${t.comp}</div></div>
+                        <div style="font-weight:800;color:${top?col:'#b9b2da'};">${t.score.toFixed(2)}</div>
+                    </div>`;
+                });
+                h+=`</div>`;
+            });
+            h+=`</div>`;
+            return h;
+        }
+
         function afficherSynchro9(){
             const host = document.getElementById('synchro9-content');
             if(!host) return;
@@ -7259,18 +7296,28 @@ if (rang === 1) rankBadge = rang;
                 host.innerHTML = wrap(intro + `<div style="color:#b9b2da;padding:8px 2px;">No Synchro 9 results yet.</div>`);
                 return;
             }
-            if(_s9comp>=synchro9Data.length) _s9comp=0;
+            if(typeof _s9comp==='number' && _s9comp>=synchro9Data.length) _s9comp=0;
+            // ---- sélecteur : Season + compétitions ----
+            const selBtn=(active,onclick,label,col)=>`<button onclick="${onclick}" style="padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9em;border:1.5px solid ${active?col:'#2f2663'};background:${active?col:'rgba(255,255,255,0.04)'};color:${active?'#140a26':'#b9b2da'};">${label}</button>`;
+            const compSel = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">`
+                + selBtn(_s9comp==='season', "s9setComp('season')", '📊 Season', '#06b6d4')
+                + synchro9Data.map((e,i)=> selBtn(_s9comp===i, `s9setComp(${i})`, `${s9flag(e.pays)} ${e.nom}`, '#ff5abe')).join('')
+                + `</div>`;
+
+            // ---- vue SEASON (stats de saison) ----
+            if(_s9comp==='season'){
+                const allCats=[...new Set(synchro9Data.flatMap(e=>Object.keys(e.categories||{})))];
+                if(!allCats.includes(_s9cat)) _s9cat=allCats[0];
+                const sHeader=`<div style="margin-bottom:16px;"><div style="font-size:1.4em;font-weight:800;color:#eceaf6;">📊 Season leaders</div><div style="color:#9a92c0;font-size:.9em;">Synchro 9 · best scores so far this season</div></div>`;
+                const sPills=`<div style="display:flex;gap:8px;margin-bottom:22px;">`+allCats.map(k=>`<button onclick="s9setCat('${k}')" style="padding:9px 20px;border-radius:22px;cursor:pointer;font-weight:700;font-size:.95em;border:1.5px solid ${k===_s9cat?'#6d5df6':'#2f2663'};background:${k===_s9cat?'#6d5df6':'rgba(255,255,255,0.04)'};color:${k===_s9cat?'#fff':'#b9b2da'};">${k}</button>`).join('')+`</div>`;
+                host.innerHTML = wrap(intro + compSel + sHeader + sPills + s9seasonView(_s9cat));
+                return;
+            }
+
             const ev = synchro9Data[_s9comp];
             const cats = Object.keys(ev.categories||{});
             if(!cats.includes(_s9cat)) _s9cat = cats[0];
             const c = ev.categories[_s9cat];
-
-            // ---- sélecteur de compétition (si plusieurs) ----
-            let compSel = '';
-            if(synchro9Data.length>1){
-                compSel = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">` +
-                    synchro9Data.map((e,i)=>`<button onclick="s9setComp(${i})" style="padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9em;border:1.5px solid ${i===_s9comp?'#ff5abe':'#2f2663'};background:${i===_s9comp?'#ff5abe':'rgba(255,255,255,0.04)'};color:${i===_s9comp?'#140a26':'#b9b2da'};">${s9flag(e.pays)} ${e.nom}</button>`).join('') + `</div>`;
-            }
             // ---- en-tête event ----
             const header = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
                 <div><div style="font-size:1.4em;font-weight:800;color:#eceaf6;">${s9flag(ev.pays)} ${ev.nom}</div>
