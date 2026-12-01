@@ -1,0 +1,41 @@
+{
+ "competition": "Australian Ch.",
+ "compId": "1787941701447.6335",
+ "format": "categorie",
+ "posts": [
+  {
+   "titre": "Australian Ch. — Senior",
+   "images": [
+    "australian-ch_senior_1.png",
+    "australian-ch_senior_2.png",
+    "australian-ch_senior_3.png",
+    "australian-ch_senior_4.png"
+   ],
+   "legende": "🏆 Australian Ch. — Senior Final Results 🇦🇺\n📍 27 Nov-4 Dec 2026 · Perth\n\n🥇 Team Unity (@teamunitysenior) — 142.04 (SP 49.44 | FS 92.60)\n🥈 Team Ice Storm (@icestorm.qsic) — 131.65 (SP 44.33 | FS 87.32)\n🥉 Team Southern Sky (@southernskysynchro) — 92.71 (SP 34.30 | FS 58.41)\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #AustralianChampionships #AusSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamUnity #TeamIceStorm #TeamSouthernSky",
+   "base": "australian-ch_senior",
+   "caption_file": "australian-ch_senior_caption.txt"
+  },
+  {
+   "titre": "Australian Ch. — Junior",
+   "images": [
+    "australian-ch_junior_1.png",
+    "australian-ch_junior_2.png",
+    "australian-ch_junior_3.png",
+    "australian-ch_junior_4.png"
+   ],
+   "legende": "🏆 Australian Ch. — Junior Final Results 🇦🇺\n📍 27 Nov-4 Dec 2026 · Perth\n\n🥇 Team Phoenix (@teamphoenixaus) — 104.23 (SP 38.65 | FS 65.58)\n🥈 Team Iceskateers Elite (@iceskateerselite) — 98.14 (SP 31.26 | FS 66.88)\n🥉 Team Majestic Ice (@majesticicejunior) — 87.59 (SP 32.52 | FS 55.07)\n4. Team Southern Sky (@southernskysynchro) — 78.70 (SP 27.33 | FS 51.37)\n\n⭐ Free Skate winner: Team Iceskateers Elite Junior — 66.88\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #AustralianChampionships #AusSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamPhoenix #TeamIceskateersElite #TeamMajesticIce #TeamSouthernSky",
+   "base": "australian-ch_junior",
+   "caption_file": "australian-ch_junior_caption.txt"
+  }
+ ],
+ "comptes_manquants": [],
+ "comptes_utilises": [
+  "@iceskateerselite",
+  "@icestorm.qsic",
+  "@majesticicejunior",
+  "@southernskysynchro",
+  "@teamphoenixaus",
+  "@teamunitysenior"
+ ],
+ "comptes_invalides": []
+}

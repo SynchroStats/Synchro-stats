@@ -1,0 +1,67 @@
+{
+ "competition": "Boston Synchronized Skating Classic",
+ "compId": "1794466277338.3000",
+ "format": "jour",
+ "jour": "2026-12-01",
+ "segments": "Senior Short Program + Senior Free Skate + Junior Short Program + Junior Free Skate",
+ "posts": [
+  {
+   "titre": "Senior Short Program",
+   "images": [
+    "boston-synchronized-skating-classic_senior_sp_1_scores.png",
+    "boston-synchronized-skating-classic_senior_sp_2_judges.png",
+    "boston-synchronized-skating-classic_senior_sp_3_elements.png"
+   ],
+   "legende": "🏆 Boston Synchronized Skating Classic — Senior Short Program 🇺🇸\n📍 20-22 Nov 2026 · Norwood\n\n🥇 Team Haydenettes (@haydenettesusa) — 74.51 (Tech 39.73 | Pres 34.78)\n🥈 Team Miami University Senior Varsity Sst — 74.19 (Tech 41.79 | Pres 32.40)\n🥉 Team Skyliners (@skylinerssenior_usa) — 72.77 (Tech 39.74 | Pres 33.03)\n4. Team Teams Elite (@teamselitesenior) — 68.36 (Tech 36.30 | Pres 32.06)\n\n👉 Swipe: full leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #BostonSynchronizedSkatingClassic #USSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamHaydenettes #TeamMiamiUniversitySeniorVarsitySst #TeamSkyliners #TeamTeamsElite",
+   "caption_file": "boston-synchronized-skating-classic_senior_sp_caption.txt"
+  },
+  {
+   "titre": "Senior Free Skate",
+   "images": [
+    "boston-synchronized-skating-classic_senior_fs_0_total.png",
+    "boston-synchronized-skating-classic_senior_fs_1_scores.png",
+    "boston-synchronized-skating-classic_senior_fs_2_judges.png",
+    "boston-synchronized-skating-classic_senior_fs_3_elements.png"
+   ],
+   "legende": "🏆 Boston Synchronized Skating Classic — Senior Final Results 🇺🇸\n📍 20-22 Nov 2026 · Norwood\n\n🥇 Team Skyliners (@skylinerssenior_usa) — 201.81 (SP 72.77 | FS 129.04)\n🥈 Team Teams Elite (@teamselitesenior) — 200.81 (SP 68.36 | FS 132.45)\n🥉 Team Miami University Senior Varsity Sst — 198.51 (SP 74.19 | FS 124.32)\n4. Team Haydenettes (@haydenettesusa) — 186.72 (SP 74.51 | FS 112.21)\n\n⭐ Free Skate winner: Team Teams Elite — 132.45\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #BostonSynchronizedSkatingClassic #USSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamSkyliners #TeamTeamsElite #TeamMiamiUniversitySeniorVarsitySst #TeamHaydenettes",
+   "caption_file": "boston-synchronized-skating-classic_senior_fs_caption.txt"
+  },
+  {
+   "titre": "Junior Short Program",
+   "images": [
+    "boston-synchronized-skating-classic_junior_sp_1_scores.png",
+    "boston-synchronized-skating-classic_junior_sp_2_judges.png",
+    "boston-synchronized-skating-classic_junior_sp_3_elements.png"
+   ],
+   "legende": "🏆 Boston Synchronized Skating Classic — Junior Short Program 🇺🇸\n📍 20-22 Nov 2026 · Norwood\n\n🥇 Team Lexettes (@lexettesusa) — 74.87 (Tech 43.00 | Pres 31.87)\n🥈 Team Skyliners (@skylinersjunior_usa) — 71.84 (Tech 40.92 | Pres 31.92)\n🥉 Team Image (@teamimagejunior) — 64.68 (Tech 36.90 | Pres 29.78)\n4. Team Northernettes (@northernettessynchro_usa) — 64.12 (Tech 35.17 | Pres 28.95)\n5. Team Hockettes (@hockettesjunior) — 59.45 (Tech 33.42 | Pres 26.03)\n6. Team Dc Edge (@dcedgejuniorusa) — 59.01 (Tech 33.98 | Pres 26.03)\n7. Team Fond Du Lac Blades (@fondyblades_junior) — 51.73 (Tech 28.50 | Pres 25.23)\n\n👉 Swipe: full leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #BostonSynchronizedSkatingClassic #USSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamLexettes #TeamSkyliners #TeamImage #TeamNorthernettes #TeamHockettes #TeamDcEdge",
+   "caption_file": "boston-synchronized-skating-classic_junior_sp_caption.txt"
+  },
+  {
+   "titre": "Junior Free Skate",
+   "images": [
+    "boston-synchronized-skating-classic_junior_fs_0_total.png",
+    "boston-synchronized-skating-classic_junior_fs_1_scores.png",
+    "boston-synchronized-skating-classic_junior_fs_2_judges.png",
+    "boston-synchronized-skating-classic_junior_fs_3_elements.png"
+   ],
+   "legende": "🏆 Boston Synchronized Skating Classic — Junior Final Results 🇺🇸\n📍 20-22 Nov 2026 · Norwood\n\n🥇 Team Lexettes (@lexettesusa) — 192.78 (SP 74.87 | FS 117.91)\n🥈 Team Skyliners (@skylinersjunior_usa) — 190.06 (SP 71.84 | FS 118.22)\n🥉 Team Image (@teamimagejunior) — 180.56 (SP 64.68 | FS 115.88)\n4. Team Northernettes (@northernettessynchro_usa) — 173.28 (SP 64.12 | FS 109.16)\n5. Team Hockettes (@hockettesjunior) — 160.23 (SP 59.45 | FS 100.78)\n6. Team Dc Edge (@dcedgejuniorusa) — 157.69 (SP 59.01 | FS 98.68)\n7. Team Fond Du Lac Blades (@fondyblades_junior) — 148.13 (SP 51.73 | FS 96.40)\n\n⭐ Free Skate winner: Team Skyliners Junior — 118.22\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #BostonSynchronizedSkatingClassic #USSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamLexettes #TeamSkyliners #TeamImage #TeamNorthernettes #TeamHockettes #TeamDcEdge",
+   "caption_file": "boston-synchronized-skating-classic_junior_fs_caption.txt"
+  }
+ ],
+ "comptes_manquants": [
+  "Miami University Senior Varsity Sst"
+ ],
+ "comptes_utilises": [
+  "@dcedgejuniorusa",
+  "@fondyblades_junior",
+  "@haydenettesusa",
+  "@hockettesjunior",
+  "@lexettesusa",
+  "@northernettessynchro_usa",
+  "@skylinersjunior_usa",
+  "@skylinerssenior_usa",
+  "@teamimagejunior",
+  "@teamselitesenior"
+ ],
+ "comptes_invalides": []
+}

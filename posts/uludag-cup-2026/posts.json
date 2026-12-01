@@ -1,0 +1,27 @@
+{
+ "competition": "Uludağ Cup",
+ "compId": "1795300000000.71",
+ "format": "national",
+ "posts": [
+  {
+   "titre": "Uludağ Cup",
+   "images": [
+    "uludag-cup_1.png",
+    "uludag-cup_2.png",
+    "uludag-cup_3.png",
+    "uludag-cup_4.png",
+    "uludag-cup_5.png"
+   ],
+   "legende": "📍 Uludağ Cup (20-22 Nov) 🇹🇷\n\n🔹 Junior\n🥇 Team Elite (@teamelitejunior) — 86.46 (SP 29.23 | FS 57.23)\n🥈 Team Bosphorus (@bosphorusteamjunior) — 82.86 (SP 29.91 | FS 52.95)\n🥉 Team Vizyon (@teamvizyonjunior) — 77.18 (SP 29.51 | FS 47.67)\n• Team Senkron (@teamsenkronjunior) — 67.85 (SP 24.66 | FS 43.19)\n\n📈 Follow every team's progression throughout the season on our website.\n\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n👉 Swipe for the full breakdown — judges & elements for both programs.\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #UludagCup #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamElite #TeamBosphorus #TeamVizyon #TeamSenkron",
+   "caption_file": "uludag-cup_caption.txt"
+  }
+ ],
+ "comptes_manquants": [],
+ "comptes_utilises": [
+  "@bosphorusteamjunior",
+  "@teamelitejunior",
+  "@teamsenkronjunior",
+  "@teamvizyonjunior"
+ ],
+ "comptes_invalides": []
+}
