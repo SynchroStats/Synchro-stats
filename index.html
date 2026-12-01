@@ -408,6 +408,7 @@
             <button class="btn" onclick="switchTab('classement')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">🏆 Rankings</button>
             <button class="btn" onclick="switchTab('comparaisons')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">🏒 Teams</button>
             <button class="btn" onclick="switchTab('statistiques')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">📈 Statistics</button>
+            <button class="btn" onclick="switchTab('ws1216')" style="background:white;color:#b8901a;border:2px solid #d4a017;font-weight:600;">🏅 World Standings</button>
         </div>
 
         <!-- NIVEAU 2 : sous-nav Synchro 9 -->
@@ -437,6 +438,10 @@
 
         <div id="tab-synchro9" style="display:none;">
             <div id="synchro9-content"><!-- Contenu généré par afficherSynchro9() --></div>
+        </div>
+
+        <div id="tab-ws1216" style="display:none;">
+            <div id="ws1216-content"><!-- Contenu généré par afficherWorldStandings1216() --></div>
         </div>
 
         <div id="tab-classement" style="display:none;">
@@ -7000,7 +7005,7 @@ if (rang === 1) rankBadge = rang;
         // ===================== SYNCHRO 9 =====================
         let _s9comp = 0;
         let _s9cat = 'Senior';
-        const S9_ISO = {USA:'US',CAN:'CA',JPN:'JP',FIN:'FI',SWE:'SE',GER:'DE',ITA:'IT',FRA:'FR',GBR:'GB',NED:'NL',AUS:'AU',SUI:'CH',AUT:'AT',TUR:'TR',ESP:'ES',POL:'PL',HUN:'HU',CZE:'CZ',EST:'EE',LAT:'LV',RUS:'RU',KOR:'KR',NOR:'NO',DEN:'DK',SVK:'SK',SLO:'SI'};
+        const S9_ISO = {USA:'US',CAN:'CA',JPN:'JP',FIN:'FI',SWE:'SE',GER:'DE',ITA:'IT',FRA:'FR',GBR:'GB',NED:'NL',AUS:'AU',SUI:'CH',AUT:'AT',TUR:'TR',ESP:'ES',POL:'PL',HUN:'HU',CZE:'CZ',EST:'EE',LAT:'LV',RUS:'RU',KOR:'KR',NOR:'NO',DEN:'DK',SVK:'SK',SLO:'SI',CRO:'HR',NZL:'NZ'};
         function s9flag(ioc){ if(!ioc) return ''; const iso=S9_ISO[ioc]; if(!iso||iso.length!==2) return ''; return String.fromCodePoint(...[...iso].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)); }
         let _s9seg = 'final';
         let _s9seasonMode = 'best';                  // 'best' = 1 meilleur par équipe (défaut) · 'all' = toutes les perfs
@@ -7459,11 +7464,14 @@ if (rang === 1) rankBadge = rang;
             const medal=['🥇','🥈','🥉'];
             let h=`<div style="font-size:.84em;color:#9a92c0;margin-bottom:16px;line-height:1.5;max-width:700px;">Points awarded by final placement (places 1-8) on the official ISU Synchro9 scale — the two best results per season count. There is no official Synchro9 ranking yet, so this is SynchroStats' own calculation.</div>`;
             if(!rows.length){ return h+`<div style="color:#5a5480;padding:8px 2px;">No ranking points yet.</div>`; }
+            let prevTot=null, prevRank=0;
             rows.forEach((t,i)=>{
-                const top=i<3;
+                const rank = (prevTot!==null && t.total===prevTot) ? prevRank : i+1;   // ex-aequo = même rang
+                prevTot=t.total; prevRank=rank;
+                const top=rank<=3;
                 const detail=t.counted.map(r=>`<span style="display:inline-flex;align-items:center;gap:4px;margin:0 12px 4px 0;font-size:.72em;color:#9a92c0;">${s9flag(r.flag)||''} ${r.ev} <span style="color:#cfc8ee;">${r.rang<=3?medal[r.rang-1]:'#'+r.rang}</span> <span style="font-weight:800;color:#f5b301;">${r.pts}${r.w!==1?` ×${r.w}`:''}</span></span>`).join('');
                 h+=`<div style="display:flex;align-items:center;gap:13px;padding:12px 15px;margin-bottom:8px;border-radius:13px;background:rgba(255,255,255,0.03);border:1px solid ${top?'#f5b301':'#241b52'};${top?'border-left:3px solid #f5b301;':''}">
-                    <div style="width:30px;text-align:center;font-size:${top?'1.4em':'1.05em'};font-weight:800;color:${top?'#f5b301':'#8b7fe8'};">${top?medal[i]:i+1}</div>
+                    <div style="width:30px;text-align:center;font-size:${top?'1.4em':'1.05em'};font-weight:800;color:${top?'#f5b301':'#8b7fe8'};">${top?medal[rank-1]:rank}</div>
                     <div style="font-size:1.4em;">${s9flag(t.nation)||'🏳️'}</div>
                     <div style="flex:1;min-width:0;">
                         <div style="margin-bottom:3px;">${s9nameHTML(t.nom,cat)}</div>
@@ -7576,9 +7584,49 @@ if (rang === 1) rankBadge = rang;
             else { switchTab('calendrier'); }
         }
 
+        // ── ISU World Standings Synchro 12-16 (données officielles, snapshot) ──
+        // [nom, nation, points] triés par points décroissants. Rangs recalculés à l'affichage (ex-aequo partagés).
+        const WS1216 = {
+            asofSenior: '11 Apr 2026', asofJunior: '01 Apr 2026',
+            senior: [
+                ['Team Unique','FIN',3596],['Team Les Supremes','CAN',3590],['Team Helsinki Rockettes','FIN',3477],['Team Haydenettes','USA',3059],['Team Ice on Fire','ITA',2772],['Team Berlin 1','GER',2675],['Team Skyliners','USA',2491],['Team Nova Senior','CAN',2454],['Team Passion','HUN',2410],['Team Ice Fire Senior','POL',2015],['Team Marigold Ice Unity','FIN',1982],['Team Lumineers','FIN',1750],['Team Olympia','CZE',1635],['Team United Angels','GER',1548],['Team NEXXICE','CAN',1429],['Team Ice United','NED',1427],['Team Starlight Elite','SUI',1357],['Team Hot Shivers','ITA',1240],['Team Jingu Ice Messengers','JPN',1166],['Team Miami University','USA',1143],['Team Cool Dreams','SUI',1113],['Team Zoulous','FRA',1108],['Team Inspire','SWE',1046],['Team Teams Elite Senior','USA',838],['Team Icicles Senior','GBR',835],['Team Skating Graces','GER',826],['Team Ice Storm','AUS',454],['Team Hayden Select','USA',425],['Team Zagreb Snowflakes','CRO',383],['Team Illumination','NED',331],['Team Fusion Elite 12','ESP',275],['Team Unity','AUS',253],['Team Colibris Vienna Senior','AUT',250],['Team Fusion','ESP',218],['Team Darlings','CZE',164],['Team NEXXICE Senior Elite 12','CAN',158],['Team Zagreb Snowflakes Elite 12','CRO',148],['Team Ice Storm Thunder Elite 12','AUS',127],['Team Bosphorus Senior','TUR',120],['Team Nova Elite 12','AUS',115],['Team Cosmos','TUR',71]
+            ],
+            junior: [
+                ['Team Helsinki Fintastic Junior','FIN',2650],['Team Teams Elite Junior','USA',2574],['Team Valley Bay Synchro Junior','FIN',2299],['Team Skyliners Junior','USA',2280],['Team Les Supremes Junior','CAN',1900],['Team NEXXICE Junior','CAN',1733],['Team Spirit Junior','SWE',1517],['Team Starlight Junior','SUI',1497],['Team Hot Shivers Junior','ITA',1456],['Team Dream Edges Junior','FIN',1446],['Team Ice Fire Junior','POL',1437],['Team Lexettes Junior','USA',1408],['Team Seaside Junior','SWE',1340],['Team Mystique Junior','FIN',1241],['Team Nova Junior','CAN',1235],['Team Musketeers Junior','FIN',1208],['Team Ladybirds Junior','ITA',1127],['Team Icicles Junior','GBR',1112],['Team Image Junior','USA',1092],['Team Cool Dreams Junior','SUI',1084],['Team Kometa Junior','CZE',964],['Team Ice Ignite Junior','CAN',961],['Team Northernettes Junior','USA',949],['Team Gold Ice Junior','CAN',877],['Team Reflections Junior','FIN',863],['Team Fond du Lac Blades Junior','USA',862],['Team Jingu Ice Messengers Junior','JPN',756],['Team Prima Junior','CAN',743],['Team Harmonia Junior','CZE',646],['Team Berlin Junior','GER',617],['Team Moonlights Junior','SWE',579],['Team UTE Synchro Junior','HUN',571],['Team Colibris Vienna Junior','AUT',555],['Team Ice Steps Junior','FIN',534],['Team Magic Junior','HUN',515],['Team Solway Stars Junior','GBR',489],['Team Hockettes Junior','USA',464],['Team DC EDGE Junior','USA',425],["Team Jeanne D'Arc Junior",'FRA',413],['Team Festa Aboensia Junior','FIN',410],['Team Le Soleil Junior','POL',396],['Team Illuminettes Junior','NED',388],['Team Stella Polaris Junior','FIN',383],['Team Sun City Swing Junior','FIN',379],['Team Mirum Junior','ESP',369],['Team Passion Junior','HUN',358],['Team Ice Infinity Junior','FIN',329],['Team Zagreb Snowflakes Junior','CRO',292],['Team Crystallettes Junior','USA',292],['Team Ice Sparkles Junior','ITA',242],['Team Diamonds Junior','EST',240],['Team Fireblades Junior','FIN',224],['Team Odyssee Junior','FRA',224],['Team Pingvin Junior','HUN',214],['Team Bosphorus Junior','TUR',176],['Team Amber Junior','LAT',165],['Team Ice on Fire Junior','ITA',162],['Team Gemini Junior','CZE',148],['Team Southern Sky Junior','AUS',132],['Team Frostwork Junior','HUN',131],['Team Ice Dancing Flames Junior','POL',131],['Team Titanium Junior','NZL',124],['Team Munich Destiny Junior','GER',118],['Team Eternity Junior','SWE',118],['Team Estreija Junior','FIN',106],['Team Golden Roses Junior','TUR',106],['Team Iceskateers Elite Junior','AUS',96],['Team Starlights Junior','USA',92],['Team Majestic Ice Junior','AUS',63],['Team Elite Junior','TUR',53]
+            ]
+        };
+        let _ws1216cat = 'Senior';
+        function ws1216setCat(c){ _ws1216cat=c; afficherWorldStandings1216(); }
+        function afficherWorldStandings1216(){
+            const host=document.getElementById('ws1216-content'); if(!host) return;
+            const cat=_ws1216cat||'Senior';
+            const data = cat==='Senior'?WS1216.senior:WS1216.junior;
+            const asof = cat==='Senior'?WS1216.asofSenior:WS1216.asofJunior;
+            const medal=['🥇','🥈','🥉'];
+            let h=`<div style="margin-bottom:14px;"><div style="color:#1e3c72;font-size:1.8em;font-weight:800;line-height:1.2;">🏅 ISU World Standings</div>
+                <div style="color:#7a7a99;font-size:.9em;margin-top:5px;">Synchro 12-16 · official ISU ranking · as of ${asof}</div></div>`;
+            h+=`<div style="display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap;">`+['Senior','Junior'].map(k=>`<button onclick="ws1216setCat('${k}')" style="padding:9px 22px;border-radius:22px;cursor:pointer;font-weight:700;font-size:.95em;border:2px solid #667eea;background:${k===cat?'#667eea':'#fff'};color:${k===cat?'#fff':'#667eea'};">${k}</button>`).join('')+`</div>`;
+            let prevPts=null,prevRank=0;
+            h+=`<div style="display:flex;flex-direction:column;gap:6px;max-width:720px;">`;
+            data.forEach((row,i)=>{ const nom=row[0],nat=row[1],pts=row[2];
+                const rank=(prevPts!==null&&pts===prevPts)?prevRank:i+1; prevPts=pts; prevRank=rank;
+                const top=rank<=3;
+                h+=`<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:11px;background:${top?'linear-gradient(135deg,#fff8e1,#ffe4b3)':'#f7f7fc'};border:1px solid ${top?'#e0b000':'#ececf5'};">
+                    <div style="width:32px;text-align:center;font-weight:800;font-size:${top?'1.3em':'1em'};color:${top?'#b8901a':'#9090ab'};">${top?medal[rank-1]:rank}</div>
+                    <div style="font-size:1.25em;">${s9flag(nat)||'🏳️'}</div>
+                    <div style="flex:1;min-width:0;font-weight:700;color:#1e2a4a;">${nom}</div>
+                    <div style="font-size:.78em;color:#9090ab;font-weight:600;margin-right:4px;">${nat}</div>
+                    <div style="font-weight:800;color:#1e3c72;font-size:1.05em;min-width:48px;text-align:right;">${pts}</div>
+                </div>`;
+            });
+            h+=`</div>`;
+            h+=`<div style="font-size:.76em;color:#9090ab;margin-top:14px;max-width:720px;line-height:1.5;">Source: ISU World Standings, Synchronized Skating (snapshot). Points count over three seasons — current &amp; intermediate 100%, previous 70%. Updated after each eligible event.</div>`;
+            host.innerHTML=`<div style="background:#fff;border-radius:16px;padding:24px 22px;box-shadow:0 2px 14px rgba(30,30,80,0.12);">${h}</div>`;
+        }
+
         function switchTab(tab) {
             // Masquer tous les onglets
-            const allTabs = ['classement', 'comparaisons', 'statistiques', 'synchro9', 'settings', 'judges', 'judges-public', 'ideal', 'simulation', 'calendrier'];
+            const allTabs = ['classement', 'comparaisons', 'statistiques', 'synchro9', 'ws1216', 'settings', 'judges', 'judges-public', 'ideal', 'simulation', 'calendrier'];
             allTabs.forEach(tabName => {
                 const el = document.getElementById('tab-' + tabName);
                 if (el) el.style.display = 'none';
@@ -7597,6 +7645,8 @@ if (rang === 1) rankBadge = rang;
                 afficherStatistiques();
             } else if (tab === 'synchro9') {
                 afficherSynchro9();
+            } else if (tab === 'ws1216') {
+                afficherWorldStandings1216();
             } else if (tab === 'settings') {
                 if (typeof afficherGestionEquipes === 'function') afficherGestionEquipes();
                 if (typeof editeurInit === 'function') editeurInit();
