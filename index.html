@@ -410,6 +410,12 @@
             <button class="btn" onclick="switchTab('statistiques')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">📈 Statistics</button>
         </div>
 
+        <!-- NIVEAU 2 : sous-nav Synchro 9 -->
+        <div id="subnav-s9" style="margin-bottom:15px;display:none;flex-wrap:wrap;gap:6px;">
+            <button class="btn" onclick="switchTab('synchro9')" style="background:white;color:#e11d8f;border:2px solid #e11d8f;font-weight:600;">🗺️ Results</button>
+            <button class="btn" onclick="switchTab('calendrier')" style="background:white;color:#0891b2;border:2px solid #0891b2;font-weight:600;">📅 Calendar</button>
+        </div>
+
         <!-- Outils admin (retirés du site public par fusion_synchro.py) -->
         <div id="subnav-admin" style="margin-bottom:15px;display:flex;flex-wrap:wrap;gap:6px;">
             
@@ -526,7 +532,7 @@
         <div id="tab-calendrier" style="display:none;">
             <!-- En-tête -->
             <div style="margin-bottom:14px;">
-                <h2 style="color:#1e3c72;font-size:1.8em;margin-bottom:0;">&#128197; International Synchro Calendar</h2>
+                <h2 id="cal-title" style="color:#1e3c72;font-size:1.8em;margin-bottom:0;">&#128197; International Synchro Calendar</h2>
             </div>
             <!-- Sous-onglets + boutons gestion (version privée) -->
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
@@ -552,13 +558,13 @@
             </div>
             <!-- Légende -->
             <div style="margin-bottom:16px;flex-wrap:wrap;display:flex;align-items:center;gap:6px;">
-                <span style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#4CAF50;display:inline-block;"></span>International</span>
-                <span style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#FF9800;display:inline-block;"></span>Challenger Series</span>
-                <span style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#e91e8c;display:inline-block;"></span>Junior World Champ.</span>
-                <span style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#f44336;display:inline-block;"></span>World Championships</span>
-                <span style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#00BCD4;display:inline-block;"></span>Synchro9</span>
-                <span style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#006064;display:inline-block;"></span>Synchro9 Worlds</span>
-                <span style="display:inline-flex;align-items:center;gap:5px;font-size:0.82em;color:#888;"><span style="width:12px;height:12px;border-radius:50%;background:#9E9E9E;display:inline-block;"></span>National / Regional</span>
+                <span class="leg-1216" style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#4CAF50;display:inline-block;"></span>International</span>
+                <span class="leg-1216" style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#FF9800;display:inline-block;"></span>Challenger Series</span>
+                <span class="leg-1216" style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#e91e8c;display:inline-block;"></span>Junior World Champ.</span>
+                <span class="leg-1216" style="display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#f44336;display:inline-block;"></span>World Championships</span>
+                <span class="leg-s9" style="display:none;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#00BCD4;display:inline-block;"></span>Synchro9</span>
+                <span class="leg-s9" style="display:none;align-items:center;gap:5px;margin-right:8px;font-size:0.82em;"><span style="width:12px;height:12px;border-radius:50%;background:#006064;display:inline-block;"></span>Synchro9 Worlds</span>
+                <span class="leg-1216" style="display:inline-flex;align-items:center;gap:5px;font-size:0.82em;color:#888;"><span style="width:12px;height:12px;border-radius:50%;background:#9E9E9E;display:inline-block;"></span>National / Regional</span>
             </div>
             <!-- Grille unique (mise à jour par filtrerCalendrier) -->
             <div id="cal-grid"></div>
@@ -7382,6 +7388,13 @@ if (rang === 1) rankBadge = rang;
                     p9.style.boxShadow = !on1 ? '0 4px 14px rgba(225,29,143,.32)' : 'none'; }
             const sub=document.getElementById('subnav-1216');
             if(sub) sub.style.display = on1 ? 'flex' : 'none';
+            const subs9=document.getElementById('subnav-s9');
+            if(subs9) subs9.style.display = on1 ? 'none' : 'flex';
+            // Calendrier : titre + légende selon la discipline
+            const title=document.getElementById('cal-title');
+            if(title) title.innerHTML = on1 ? '&#128197; International Synchro Calendar' : '&#10052;&#65039; Synchro 9 Calendar';
+            document.querySelectorAll('.leg-1216').forEach(e=>e.style.display = on1 ? 'inline-flex' : 'none');
+            document.querySelectorAll('.leg-s9').forEach(e=>e.style.display = on1 ? 'none' : 'inline-flex');
             if(d==='s9'){ switchTab('synchro9'); }
             else { switchTab('calendrier'); }
         }
@@ -10838,11 +10851,14 @@ if (rang === 1) rankBadge = rang;
             var importants = ['International','Challenger Series','World Championships',
                               'Junior World Championships','Synchro9','Synchro9 Worlds'];
             var data = _calListePourAffichage(_calCurrentSaison);
+            var isS9ev = function(c){ return c.t === 'Synchro9' || c.t === 'Synchro9 Worlds'; };
             var filtered = data.filter(function(c) {
                 var ok1 = !search || c.n.toLowerCase().includes(search) || c.l.toLowerCase().includes(search);
                 var ok2 = !pays   || c.p === pays;
                 var ok3 = showAll || importants.includes(c.t);
-                return ok1 && ok2 && ok3;
+                // Filtre par discipline : Synchro 9 ne montre que les events S9 ; Synchro 12-16 les exclut.
+                var okDisc = (typeof _discipline !== 'undefined' && _discipline === 's9') ? isS9ev(c) : !isS9ev(c);
+                return ok1 && ok2 && ok3 && okDisc;
             });
             var grid = document.getElementById('cal-grid');
             if (!grid) return;
