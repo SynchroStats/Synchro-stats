@@ -395,13 +395,23 @@
         
         
         
-        <div style="margin-bottom:15px;display:flex;flex-wrap:wrap;gap:6px;">
+        <!-- NIVEAU 1 : sélecteur de discipline -->
+        <div id="discipline-bar" style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="disc-s1216" onclick="setDiscipline('s1216')" style="padding:13px 24px;border-radius:14px;cursor:pointer;font-weight:800;font-size:1.05em;letter-spacing:.3px;border:2px solid #667eea;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;box-shadow:0 4px 14px rgba(102,126,234,.35);">⛸️ Synchro 12-16</button>
+            <button id="disc-s9" onclick="setDiscipline('s9')" style="padding:13px 24px;border-radius:14px;cursor:pointer;font-weight:800;font-size:1.05em;letter-spacing:.3px;border:2px solid #e11d8f;background:#fff;color:#e11d8f;">❄️ Synchro 9</button>
+        </div>
+
+        <!-- NIVEAU 2 : sous-nav Synchro 12-16 -->
+        <div id="subnav-1216" style="margin-bottom:15px;display:flex;flex-wrap:wrap;gap:6px;">
             <!-- bouton Calendar supprimé - contenu intégré dans Calendrier 25/26 -->
             <button class="btn" onclick="switchTab('calendrier')" style="background:#1a6b3a;color:white;border:2px solid #1a6b3a;font-weight:600;">📅 Calendar</button>
             <button class="btn" onclick="switchTab('classement')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">🏆 Rankings</button>
             <button class="btn" onclick="switchTab('comparaisons')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">🏒 Teams</button>
             <button class="btn" onclick="switchTab('statistiques')" style="background:white;color:#667eea;border:2px solid #667eea;font-weight:600;">📈 Statistics</button>
-            <button class="btn" onclick="switchTab('synchro9')" style="background:white;color:#e11d8f;border:2px solid #e11d8f;font-weight:600;">❄️ Synchro 9</button>
+        </div>
+
+        <!-- Outils admin (retirés du site public par fusion_synchro.py) -->
+        <div id="subnav-admin" style="margin-bottom:15px;display:flex;flex-wrap:wrap;gap:6px;">
             
             
             
@@ -1303,7 +1313,7 @@
 
         window.onload = function() {
             chargerDonnees();
-            switchTab('calendrier'); // Afficher le calendrier par défaut
+            setDiscipline('s1216'); // Discipline par défaut : Synchro 12-16 (→ calendrier)
         };
 
         function afficherDebug() {
@@ -7356,6 +7366,24 @@ if (rang === 1) rankBadge = rang;
             }
 
             host.innerHTML = wrap(intro + compSel + header + catPills + body);
+        }
+
+        // ── Sélecteur de discipline (niveau 1) ───────────────────────────────
+        let _discipline = 's1216';
+        function setDiscipline(d){
+            _discipline = d;
+            const p1=document.getElementById('disc-s1216'), p9=document.getElementById('disc-s9');
+            const on1 = (d==='s1216');
+            if(p1){ p1.style.background = on1 ? 'linear-gradient(135deg,#667eea 0%,#764ba2 100%)' : '#fff';
+                    p1.style.color = on1 ? '#fff' : '#667eea';
+                    p1.style.boxShadow = on1 ? '0 4px 14px rgba(102,126,234,.35)' : 'none'; }
+            if(p9){ p9.style.background = !on1 ? 'linear-gradient(135deg,#ff5abe 0%,#06b6d4 100%)' : '#fff';
+                    p9.style.color = !on1 ? '#fff' : '#e11d8f';
+                    p9.style.boxShadow = !on1 ? '0 4px 14px rgba(225,29,143,.32)' : 'none'; }
+            const sub=document.getElementById('subnav-1216');
+            if(sub) sub.style.display = on1 ? 'flex' : 'none';
+            if(d==='s9'){ switchTab('synchro9'); }
+            else { switchTab('calendrier'); }
         }
 
         function switchTab(tab) {
