@@ -7004,8 +7004,8 @@ if (rang === 1) rankBadge = rang;
         function s9flag(ioc){ if(!ioc) return ''; const iso=S9_ISO[ioc]; if(!iso||iso.length!==2) return ''; return String.fromCodePoint(...[...iso].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)); }
         let _s9seg = 'final';
         let _s9seasonMode = 'best';                  // 'best' = 1 meilleur par équipe (défaut) · 'all' = toutes les perfs
-        function s9setComp(i){ _s9comp=i; afficherSynchro9(); }
-        function s9setCat(c){ _s9cat=c; _s9seg='final'; afficherSynchro9(); }
+        function s9setComp(i){ _s9comp=i; _s9team=null; afficherSynchro9(); }
+        function s9setCat(c){ _s9cat=c; _s9seg='final'; _s9team=null; afficherSynchro9(); }
         function s9setSeg(s){ _s9seg=s; afficherSynchro9(); }
         function s9setSeasonMode(m){ _s9seasonMode=m; afficherSynchro9(); }
 
@@ -7040,7 +7040,8 @@ if (rang === 1) rankBadge = rang;
                 parts.push(`<text x="${x+35}" y="${cyc+6}" font-size="15">${F(nation)||'🏳️'}</text>`);
                 const L = nom.length + (win?3:0);
                 const nf = L>17?8.5:(L>14?10:(L>11?11:12));
-                parts.push(`<text x="${x+56}" y="${cyc+5}" font-size="${nf}" font-weight="${win?800:600}" fill="#eceaf6">${esc(nom)}${s9tagSVG(cat)}</text>`);
+                const _sn=String(nom).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+                parts.push(`<text x="${x+56}" y="${cyc+5}" font-size="${nf}" font-weight="${win?800:600}" fill="#eceaf6" style="cursor:pointer" onclick="s9openTeam('${_sn}','${cat}')">${esc(nom)}${s9tagSVG(cat)}</text>`);
                 parts.push(`<text x="${x+w-10}" y="${cyc+5}" font-size="12.5" font-weight="800" fill="${win?'#5ef0a8':'#b9b2da'}" text-anchor="end">${score.toFixed(2)}</text>`);
             }
             function boxFrame(x,y,w,label,rows,labelCol,boxBar){
@@ -7131,7 +7132,7 @@ if (rang === 1) rankBadge = rang;
                 const pos = noScore ? '<span style="color:#5a5480;">–</span>' : (seg==='final' ? (t.rank<=3?medal[t.rank-1]:t.rank) : (i+1));
                 html+=`<tr style="border-bottom:1px solid #201a46;">
                     <td style="padding:9px 10px;font-weight:800;color:#cfc9ea;width:30px;text-align:center;">${pos}</td>
-                    <td style="padding:9px 10px;white-space:nowrap;text-align:left;"><span style="font-size:1.15em;margin-right:7px;">${s9flag(t.nation)||'🏳️'}</span><span style="font-weight:700;color:#eceaf6;">${t.nom}</span>${s9tagHTML(_s9cat)}</td>
+                    <td style="padding:9px 10px;white-space:nowrap;text-align:left;"><span style="font-size:1.15em;margin-right:7px;">${s9flag(t.nation)||'🏳️'}</span>${s9nameHTML(t.nom,_s9cat)}</td>
                     ${cell('sr',t.sr)}${cell('sf',t.sf)}${cell('fr',t.fr)}
                 </tr>`;
             });
@@ -7175,7 +7176,7 @@ if (rang === 1) rankBadge = rang;
                 const pos = seg==='final' ? (t.rank!=null && t.rank<=3 ? medal[t.rank-1] : (t.rank!=null?t.rank:'–')) : (i+1);
                 html+=`<tr style="border-bottom:1px solid #201a46;">
                     <td style="padding:9px 10px;font-weight:800;color:#cfc9ea;width:30px;text-align:center;">${pos}</td>
-                    <td style="padding:9px 10px;white-space:nowrap;text-align:left;"><span style="font-size:1.15em;margin-right:7px;">${s9flag(t.nation)||'🏳️'}</span><span style="font-weight:700;color:#eceaf6;">${t.nom}</span>${s9tagHTML(_s9cat)}</td>
+                    <td style="padding:9px 10px;white-space:nowrap;text-align:left;"><span style="font-size:1.15em;margin-right:7px;">${s9flag(t.nation)||'🏳️'}</span>${s9nameHTML(t.nom,_s9cat)}</td>
                     ${cell(gkey,t.grp)}${cell('fr',t.fr)}
                 </tr>`;
             });
@@ -7230,7 +7231,8 @@ if (rang === 1) rankBadge = rang;
                     parts.push(`<text x="${x+34}" y="${cy+6}" font-size="15">${F(r.nation)||'🏳️'}</text>`);
                     const Lg=r.nom.length+(r.win?3:0);
                     const nf=Lg>17?9:(Lg>14?10.5:12);
-                    parts.push(`<text x="${x+56}" y="${cy+5}" font-size="${nf}" font-weight="${r.win?800:600}" fill="#eceaf6">${esc(r.nom)}${s9tagSVG(cat)}</text>`);
+                    const _sn=String(r.nom).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+                    parts.push(`<text x="${x+56}" y="${cy+5}" font-size="${nf}" font-weight="${r.win?800:600}" fill="#eceaf6" style="cursor:pointer" onclick="s9openTeam('${_sn}','${cat}')">${esc(r.nom)}${s9tagSVG(cat)}</text>`);
                     parts.push(`<text x="${x+w-10}" y="${cy+5}" font-size="12" font-weight="800" text-anchor="end" fill="${r.score!=null?(r.win?'#fff':'#b9b2da'):'#5a5480'}">${r.score!=null?r.score.toFixed(2):'—'}</text>`);
                 });
             }
@@ -7294,7 +7296,7 @@ if (rang === 1) rankBadge = rang;
                             <div style="width:18px;text-align:center;font-weight:800;color:${win?'#f5b301':'#8b7fe8'};">${t.rang}</div>
                             <div style="font-size:1.25em;">${s9flag(t.nation)||'🏳️'}</div>
                             <div style="flex:1;min-width:0;">
-                                <div style="font-weight:700;color:#eceaf6;font-size:.97em;">${t.nom}${s9tagHTML(_s9cat)}</div>
+                                <div style="font-size:.97em;">${s9nameHTML(t.nom,_s9cat,'font-size:.97em;')}</div>
                                 <div style="font-size:.63em;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:${dd.col};margin-top:2px;">→ ${dd.txt}</div>
                             </div>
                             <div style="font-weight:800;color:${win?'#f5b301':'#b9b2da'};font-size:1.05em;">${t.score.toFixed(2)}</div>
@@ -7345,7 +7347,7 @@ if (rang === 1) rankBadge = rang;
                     h+=`<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border-radius:11px;background:rgba(255,255,255,0.03);border:1px solid ${top?col:'#241b52'};">
                         <div style="width:18px;text-align:center;font-weight:800;color:${top?col:'#8b7fe8'};">${i+1}</div>
                         <div style="font-size:1.15em;">${s9flag(t.nation)||'🏳️'}</div>
-                        <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;min-width:0;"><span style="font-weight:700;color:#eceaf6;font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.nom}</span>${s9tagHTML(cat)}</div>
+                        <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;min-width:0;">${s9nameHTML(t.nom,cat,'font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;')}</div>
                             <div style="font-size:.68em;color:#9a92c0;">${t.comp}</div></div>
                         <div style="font-weight:800;color:${top?col:'#b9b2da'};">${t.score.toFixed(2)}</div>
                     </div>`;
@@ -7354,6 +7356,75 @@ if (rang === 1) rankBadge = rang;
             });
             h+=`</div>`;
             return h;
+        }
+
+        // ── Fiche équipe Synchro 9 (nom cliquable, comme en 12-16) ───────────
+        let _s9team = null;   // {nom, cat} quand une fiche équipe est ouverte
+        function s9openTeam(nom, cat){ _s9team = {nom:nom, cat:cat}; afficherSynchro9(); try{window.scrollTo(0,0);}catch(e){} }
+        function s9closeTeam(){ _s9team = null; afficherSynchro9(); }
+        // Nom d'équipe cliquable (+ tag discipline). extra = styles additionnels pour le libellé.
+        function s9nameHTML(nom, cat, extra){
+            const safe = String(nom).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+            return `<span onclick="event.stopPropagation();s9openTeam('${safe}','${cat}')" style="font-weight:700;color:#eceaf6;cursor:pointer;${extra||''}" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${nom}</span>${s9tagHTML(cat)}`;
+        }
+        function s9teamPage(nom, cat){
+            const C_SR='#4a9eff', C_SF='#ffb020', C_FR='#ff5abe';
+            const back=`<button onclick="s9closeTeam()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:700;font-size:.85em;border:1px solid #2f2663;background:rgba(255,255,255,0.04);color:#b9b2da;margin-bottom:16px;">← Back to Synchro 9</button>`;
+            const perEvent=[]; let nation=null;
+            (synchro9Data||[]).forEach(ev=>{
+                const c=ev.categories[cat]; if(!c) return;
+                let sr=null,sf=null,fr=null,finalRank=null,groupName=null;
+                if(c.format==='groups'){
+                    const gseg=(c.segments||[]).find(s=>s.mode==='groups'); const gc=gseg?gseg.code:'SR';
+                    (c.groups||[]).forEach(g=>g.teams.forEach(t=>{ if(t.nom===nom){ if(gc==='SF') sf=t.score; else sr=t.score; groupName=g.nom; nation=nation||t.nation; } }));
+                    (c.battles||[]).forEach(b=>b.teams.forEach(t=>{ if(t.nom===nom){ fr=t.score; nation=nation||t.nation; } }));
+                } else {
+                    (c.startingRound||[]).forEach(t=>{ if(t.nom===nom){ sr=t.score; nation=nation||t.nation; } });
+                    (c.semis||[]).forEach(d=>[d.a,d.b].forEach(t=>{ if(t.nom===nom){ sf=t.score; nation=nation||t.nation; } }));
+                    (c.finals||[]).forEach(f=>[f.a,f.b].forEach(t=>{ if(t.nom===nom){ fr=t.score; nation=nation||t.nation; } }));
+                }
+                (c.classement||[]).forEach(t=>{ if(t.nom===nom) finalRank=t.rang; });
+                if(sr!=null||sf!=null||fr!=null||finalRank!=null) perEvent.push({ev:ev,sr:sr,sf:sf,fr:fr,finalRank:finalRank,groupName:groupName});
+            });
+            if(!perEvent.length) return back+`<div style="color:#b9b2da;padding:8px 2px;">No Synchro 9 results for ${nom}.</div>`;
+            const bestOf=k=>perEvent.reduce((m,e)=> e[k]!=null&&(m==null||e[k]>m)?e[k]:m,null);
+            const bestSR=bestOf('sr'),bestSF=bestOf('sf'),bestFR=bestOf('fr');
+            // rangs de saison (meilleur par équipe, toutes compètes S9 de la catégorie)
+            const pools={SR:{},SF:{},FR:{}};
+            (synchro9Data||[]).forEach(ev=>{ const c=ev.categories[cat]; if(!c) return;
+                const add=(seg,n,s)=>{ if(s==null)return; if(pools[seg][n]==null||s>pools[seg][n]) pools[seg][n]=s; };
+                if(c.format==='groups'){ const gseg=(c.segments||[]).find(s=>s.mode==='groups'); const gc=gseg?gseg.code:'SR';
+                    (c.groups||[]).forEach(g=>g.teams.forEach(t=>add(gc,t.nom,t.score)));
+                    (c.battles||[]).forEach(b=>b.teams.forEach(t=>add('FR',t.nom,t.score)));
+                } else {
+                    (c.startingRound||[]).forEach(t=>add('SR',t.nom,t.score));
+                    (c.semis||[]).forEach(d=>[d.a,d.b].forEach(t=>add('SF',t.nom,t.score)));
+                    (c.finals||[]).forEach(f=>[f.a,f.b].forEach(t=>add('FR',t.nom,t.score)));
+                }
+            });
+            const rankIn=(seg,val)=> val==null?null:(Object.values(pools[seg]).filter(s=>s>val).length+1);
+            const totIn=seg=>Object.keys(pools[seg]).length;
+            const tile=(lbl,col,val,seg)=>{ const rk=rankIn(seg,val); return `<div style="flex:1;min-width:140px;background:rgba(255,255,255,0.03);border:1px solid #241b52;border-left:3px solid ${col};border-radius:12px;padding:12px 14px;">
+                <div style="font-size:.7em;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:${col};">${lbl}</div>
+                <div style="font-size:1.5em;font-weight:800;color:#eceaf6;margin-top:2px;">${val!=null?val.toFixed(2):'—'}</div>
+                ${rk?`<div style="font-size:.7em;color:#9a92c0;margin-top:2px;">S9 season #${rk} of ${totIn(seg)}</div>`:''}</div>`; };
+            const medal=['🥇','🥈','🥉'];
+            const header=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:4px;">
+                <div style="font-size:2.4em;line-height:1;">${s9flag(nation)||'🏳️'}</div>
+                <div><div style="font-size:1.7em;font-weight:800;color:#eceaf6;display:flex;align-items:center;flex-wrap:wrap;">${nom}${s9tagHTML(cat)}</div>
+                     <div style="color:#9a92c0;font-size:.9em;">Synchro 9 · ${cat}${nation?' · '+nation:''}</div></div></div>`;
+            const tiles=`<div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px;">${tile('Best starting round',C_SR,bestSR,'SR')}${tile('Best semi-final',C_SF,bestSF,'SF')}${tile('Best final round',C_FR,bestFR,'FR')}</div>`;
+            const segSpan=(lbl,col,v)=> v!=null?`<span style="display:inline-flex;gap:6px;align-items:center;margin:0 16px 6px 0;"><span style="font-size:.66em;font-weight:800;color:${col};text-transform:uppercase;letter-spacing:.3px;">${lbl}</span><span style="font-weight:800;color:#eceaf6;">${v.toFixed(2)}</span></span>`:'';
+            const evCards=perEvent.map(e=>{
+                const pl = e.finalRank!=null ? `<div style="text-align:center;min-width:52px;"><div style="font-size:${e.finalRank<=3?'1.6em':'1.2em'};font-weight:800;color:#eceaf6;">${e.finalRank<=3?medal[e.finalRank-1]:'#'+e.finalRank}</div><div style="font-size:.58em;color:#9a92c0;text-transform:uppercase;letter-spacing:.3px;">Final</div></div>` : '';
+                return `<div style="display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:10px;border-radius:13px;background:rgba(255,255,255,0.03);border:1px solid #241b52;">
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-weight:800;color:#eceaf6;font-size:1.02em;margin-bottom:5px;">${s9flag(e.ev.pays)} ${e.ev.nom}${e.groupName?` <span style="font-size:.7em;color:#c084fc;font-weight:700;">· ${e.groupName}</span>`:''}</div>
+                        <div style="color:#9a92c0;font-size:.74em;margin-bottom:9px;">${e.ev.ville}, ${e.ev.pays} · ${e.ev.date}</div>
+                        <div>${segSpan('Starting round',C_SR,e.sr)}${segSpan('Semi-final',C_SF,e.sf)}${segSpan('Final round',C_FR,e.fr)}</div>
+                    </div>${pl}</div>`;
+            }).join('');
+            return back+header+tiles+`<div style="font-size:1.05em;font-weight:800;color:#eceaf6;margin-bottom:12px;">📋 Event by event</div>`+evCards;
         }
 
         function afficherSynchro9(){
@@ -7369,6 +7440,7 @@ if (rang === 1) rankBadge = rang;
                 host.innerHTML = wrap(intro + `<div style="color:#b9b2da;padding:8px 2px;">No Synchro 9 results yet.</div>`);
                 return;
             }
+            if(_s9team){ host.innerHTML = wrap(s9teamPage(_s9team.nom, _s9team.cat)); return; }
             if(typeof _s9comp==='number' && _s9comp>=synchro9Data.length) _s9comp=0;
             // ---- sélecteur : Season + compétitions ----
             const selBtn=(active,onclick,label,col)=>`<button onclick="${onclick}" style="padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9em;border:1.5px solid ${active?col:'#2f2663'};background:${active?col:'rgba(255,255,255,0.04)'};color:${active?'#140a26':'#b9b2da'};">${label}</button>`;
@@ -7423,6 +7495,7 @@ if (rang === 1) rankBadge = rang;
         let _discipline = 's1216';
         function setDiscipline(d){
             _discipline = d;
+            _s9team = null;
             const p1=document.getElementById('disc-s1216'), p9=document.getElementById('disc-s9');
             const on1 = (d==='s1216');
             if(p1){ p1.style.background = on1 ? 'linear-gradient(135deg,#667eea 0%,#764ba2 100%)' : '#fff';
