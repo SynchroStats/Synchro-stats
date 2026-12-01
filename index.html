@@ -6987,9 +6987,11 @@ if (rang === 1) rankBadge = rang;
         const S9_ISO = {USA:'US',CAN:'CA',JPN:'JP',FIN:'FI',SWE:'SE',GER:'DE',ITA:'IT',FRA:'FR',GBR:'GB',NED:'NL',AUS:'AU',SUI:'CH',AUT:'AT',TUR:'TR',ESP:'ES',POL:'PL',HUN:'HU',CZE:'CZ',EST:'EE',LAT:'LV',RUS:'RU',KOR:'KR',NOR:'NO',DEN:'DK',SVK:'SK',SLO:'SI'};
         function s9flag(ioc){ if(!ioc) return ''; const iso=S9_ISO[ioc]; if(!iso||iso.length!==2) return ''; return String.fromCodePoint(...[...iso].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)); }
         let _s9seg = 'final';
+        let _s9seasonMode = 'best';                  // 'best' = 1 meilleur par équipe (défaut) · 'all' = toutes les perfs
         function s9setComp(i){ _s9comp=i; afficherSynchro9(); }
         function s9setCat(c){ _s9cat=c; _s9seg='final'; afficherSynchro9(); }
         function s9setSeg(s){ _s9seg=s; afficherSynchro9(); }
+        function s9setSeasonMode(m){ _s9seasonMode=m; afficherSynchro9(); }
 
         function s9bracketSVG(c){
             const F = s9flag;
@@ -7261,11 +7263,21 @@ if (rang === 1) rankBadge = rang;
                     (c.finals||[]).forEach(f=>[f.a,f.b].forEach(t=>{ if(t.score!=null) pools.FR.push({nom:t.nom,nation:t.nation,score:t.score,comp:tag}); }));
                 }
             });
+            // Mode d'affichage : 'best' = meilleure perf unique par équipe · 'all' = toutes les perfs
+            const mode = _s9seasonMode;
+            const dedupBest = (arr)=>{ const m=new Map();
+                arr.forEach(t=>{ const k=t.nom; const prev=m.get(k); if(!prev || t.score>prev.score) m.set(k,t); });
+                return [...m.values()]; };
             const segs=[['SR','Starting round','#4a9eff'],['SF','Semi-final','#ffb020'],['FR','Final round','#ff5abe']];
-            let h=`<div style="font-size:.88em;color:#9a92c0;margin-bottom:16px;line-height:1.5;max-width:680px;">Best scores of the season by segment, across every Synchro 9 event. SR = starting round · SF = semi-final · FR = final round.</div>`;
+            let h=`<div style="font-size:.88em;color:#9a92c0;margin-bottom:14px;line-height:1.5;max-width:680px;">Best scores of the season by segment, across every Synchro 9 event. SR = starting round · SF = semi-final · FR = final round.</div>`;
+            // Toggle Best per team / All results
+            const mBtn=(active,m,label)=>`<button onclick="s9setSeasonMode('${m}')" style="padding:7px 16px;border-radius:20px;cursor:pointer;font-weight:700;font-size:.85em;border:1.5px solid ${active?'#06b6d4':'#2f2663'};background:${active?'#06b6d4':'rgba(255,255,255,0.04)'};color:${active?'#06212a':'#b9b2da'};">${label}</button>`;
+            h+=`<div style="display:flex;gap:8px;margin-bottom:20px;">`+mBtn(mode==='best','best','🏆 Best per team')+mBtn(mode==='all','all','📋 All results')+`</div>`;
             h+=`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">`;
             segs.forEach(([code,label,col])=>{
-                const rows=pools[code].slice().sort((a,b)=>b.score-a.score).slice(0,8);
+                let pool=pools[code].slice();
+                if(mode==='best') pool=dedupBest(pool);
+                const rows=pool.sort((a,b)=>b.score-a.score).slice(0,8);
                 h+=`<div style="flex:1;min-width:290px;"><div style="font-size:.78em;font-weight:800;color:${col};margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;">${label}</div>`;
                 if(!rows.length){ h+=`<div style="color:#5a5480;font-size:.85em;padding:6px 2px;">No scores yet</div>`; }
                 rows.forEach((t,i)=>{ const top=i===0;
