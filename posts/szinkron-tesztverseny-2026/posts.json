@@ -1,0 +1,29 @@
+{
+ "competition": "Szinkron Tesztverseny",
+ "compId": "1795400000000.88",
+ "format": "national",
+ "posts": [
+  {
+   "titre": "Szinkron Tesztverseny",
+   "images": [
+    "szinkron-tesztverseny_1.png",
+    "szinkron-tesztverseny_2.png",
+    "szinkron-tesztverseny_3.png",
+    "szinkron-tesztverseny_4.png",
+    "szinkron-tesztverseny_5.png",
+    "szinkron-tesztverseny_6.png"
+   ],
+   "legende": "📍 Szinkron Tesztverseny (20-22 Nov) 🇭🇺\n\n🔹 Senior\n• Team Passion (@teampassion_hun) — 149.41 (SP 57.08 | FS 92.33)\n\n🔹 Junior\n🥇 Team Passion (@teampassion_youth) — 113.77 (SP 42.64 | FS 71.13)\n🥈 Team Ute Synchro (@ute_synchro) — 111.72 (SP 36.85 | FS 74.87)\n🥉 Team Magic -junior — 97.77 (SP 34.97 | FS 62.80)\n\n📈 Follow every team's progression throughout the season on our website.\n\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n👉 Swipe for the full breakdown — judges & elements for both programs.\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #SzinkronTesztverseny #HungarianSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamPassion #TeamUteSynchro #TeamMagicJunior",
+   "caption_file": "szinkron-tesztverseny_caption.txt"
+  }
+ ],
+ "comptes_manquants": [
+  "Magic -junior Junior"
+ ],
+ "comptes_utilises": [
+  "@teampassion_hun",
+  "@teampassion_youth",
+  "@ute_synchro"
+ ],
+ "comptes_invalides": []
+}
