@@ -1,0 +1,43 @@
+{
+ "competition": "1° Gara Naz",
+ "compId": "1794997918697.8909",
+ "format": "categorie",
+ "posts": [
+  {
+   "titre": "1° Gara Naz — Senior",
+   "images": [
+    "1-gara-naz_senior_1.png",
+    "1-gara-naz_senior_2.png",
+    "1-gara-naz_senior_3.png",
+    "1-gara-naz_senior_4.png"
+   ],
+   "legende": "🏆 1° Gara Naz — Senior Final Results 🇮🇹\n📍 5 Dec 2026 · Varese\n\n🥇 Team Ice On Fire (@teamiceonfire) — 192.78 (SP 68.12 | FS 124.66)\n🥈 Team Hot Shivers (@teamhotshivers) — 160.14 (SP 55.23 | FS 104.91)\n🥉 Team Ladybirds (@teamladybirds_milano_ita) — 133.74 (SP 43.81 | FS 89.93)\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #1GaraNaz #ItalianSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamIceOnFire #TeamHotShivers #TeamLadybirds",
+   "base": "1-gara-naz_senior",
+   "caption_file": "1-gara-naz_senior_caption.txt"
+  },
+  {
+   "titre": "1° Gara Naz — Junior",
+   "images": [
+    "1-gara-naz_junior_1.png",
+    "1-gara-naz_junior_2.png",
+    "1-gara-naz_junior_3.png",
+    "1-gara-naz_junior_4.png"
+   ],
+   "legende": "🏆 1° Gara Naz — Junior Final Results 🇮🇹\n📍 5 Dec 2026 · Varese\n\n🥇 Team Ice On Fire (@iceonfirejunior) — 44.71 (SP 44.71)\n🥈 Team Hot Shivers (@teamhotshivers) — 43.70 (SP 43.70)\n🥉 Team Ice Rockers — 33.39 (FS 33.39)\n4. Team Shining Blades — 31.03 (SP 31.03)\n5. Team Ice Diamonds (@icediamondsofficial) — 27.81 (FS 27.81)\n\n⭐ Free Skate winner: Team Ice Rockers Junior — 33.39\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #1GaraNaz #ItalianSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamIceOnFire #TeamHotShivers #TeamIceRockers #TeamShiningBlades #TeamIceDiamonds",
+   "base": "1-gara-naz_junior",
+   "caption_file": "1-gara-naz_junior_caption.txt"
+  }
+ ],
+ "comptes_manquants": [
+  "Shining Blades Junior",
+  "Ice Rockers Junior"
+ ],
+ "comptes_utilises": [
+  "@icediamondsofficial",
+  "@iceonfirejunior",
+  "@teamhotshivers",
+  "@teamiceonfire",
+  "@teamladybirds_milano_ita"
+ ],
+ "comptes_invalides": []
+}
