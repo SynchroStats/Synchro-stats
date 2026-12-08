@@ -3,8 +3,18 @@
  "compId": "1794997918699.4499",
  "format": "jour",
  "jour": "2026-12-08",
- "segments": "Junior Short Program",
+ "segments": "Senior Short Program + Junior Short Program + Junior Free Skate",
  "posts": [
+  {
+   "titre": "Senior Short Program",
+   "images": [
+    "volga-cup_senior_sp_1_scores.png",
+    "volga-cup_senior_sp_2_judges.png",
+    "volga-cup_senior_sp_3_elements.png"
+   ],
+   "legende": "🏆 Volga Cup — Senior Short Program 🇷🇺\n📍 6-9 Dec 2026 · Togliatti\n\n🥇 Team Zhemchuzhina (@zhemchuzhina_team) — 69.25 (Tech 35.27 | Pres 33.98)\n🥈 Team Quick Step (@_quick_step) — 64.44 (Tech 33.86 | Pres 31.58)\n🥉 Team Elegia (@team_elegia) — 56.80 (Tech 28.73 | Pres 29.07)\n\n👉 Swipe: full leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #VolgaCup #RussianSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamZhemchuzhina #TeamQuickStep #TeamElegia",
+   "caption_file": "volga-cup_senior_sp_caption.txt"
+  },
   {
    "titre": "Junior Short Program",
    "images": [
@@ -17,6 +27,21 @@
    ],
    "legende": "🏆 Volga Cup — Junior Short Program 🇷🇺\n📍 6-9 Dec 2026 · Togliatti\n\n🥇 Team Junost (@team_junost__rus) — 78.92 (Tech 43.87 | Pres 35.05)\n🥈 Team Mistral (@team_mistral_rus) — 76.53 (Tech 42.80 | Pres 33.73)\n🥉 Team Zhemchuzhina (@zhemchuzhina_team) — 72.56 (Tech 40.84 | Pres 31.72)\n4. Team Idel (@team_idel_rus) — 70.08 (Tech 38.03 | Pres 33.05)\n5. Team Sunrise-1 (@team_sunrise_rus) — 67.80 (Tech 35.48 | Pres 33.32)\n6. Team Sozvezdie (@teamsozvezdie) — 63.84 (Tech 35.12 | Pres 28.72)\n7. Team Quick Step (@_quick_step) — 63.54 (Tech 34.21 | Pres 29.33)\n8. Team Ledokol (@team_ledokol) — 62.32 (Tech 34.85 | Pres 27.47)\n9. Team Frivolete (@frivolete_team) — 60.24 (Tech 32.84 | Pres 27.40)\n10. Team Twinkle Ice (@team.twinkleice) — 59.38 (Tech 32.19 | Pres 27.19)\n11. Team Sibiriya — 57.17 (Tech 30.83 | Pres 26.34)\n12. Team Sunrise-3 (@team_sunrise_3_junior) — 56.92 (Tech 30.12 | Pres 27.80)\n13. Team Ice Line — 56.78 (Tech 29.85 | Pres 26.93)\n14. Team Yamal (@team__yamal__) — 53.02 (Tech 26.62 | Pres 26.40)\n15. Team Olympisky (@team.olympisky) — 50.22 (Tech 26.28 | Pres 23.94)\n16. Team Zvezda (@team_zvezda_junior) — 49.91 (Tech 26.70 | Pres 24.21)\n17. Team Pirouette Plus (@team.pirouette_plus) — 49.62 (Tech 25.81 | Pres 25.81)\n18. Team Arabesque (@teams.arabesque) — 49.62 (Tech 25.08 | Pres 24.54)\n19. Team Strelki — 48.60 (Tech 24.13 | Pres 24.47)\n20. Team Sonata — 47.32 (Tech 25.78 | Pres 23.54)\n21. Team Millennium — 42.10 (Tech 20.69 | Pres 23.41)\n22. Team Diamonds (@teamdiamonds_estonia) — 40.67 (Tech 20.73 | Pres 20.94)\n23. Team Siverko (@team_siverko) — 39.41 (Tech 19.00 | Pres 22.41)\n\n👉 Swipe: full leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #VolgaCup #RussianSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamJunost #TeamMistral #TeamZhemchuzhina #TeamIdel #TeamSunrise1 #TeamSozvezdie",
    "caption_file": "volga-cup_junior_sp_caption.txt"
+  },
+  {
+   "titre": "Junior Free Skate",
+   "images": [
+    "volga-cup_junior_fs_0_total_1.png",
+    "volga-cup_junior_fs_0_total_2.png",
+    "volga-cup_junior_fs_1_scores_1.png",
+    "volga-cup_junior_fs_1_scores_2.png",
+    "volga-cup_junior_fs_2_judges_1.png",
+    "volga-cup_junior_fs_2_judges_2.png",
+    "volga-cup_junior_fs_3_elements_1.png",
+    "volga-cup_junior_fs_3_elements_2.png"
+   ],
+   "legende": "🏆 Volga Cup — Junior Final Results 🇷🇺\n📍 6-9 Dec 2026 · Togliatti\n\n🥇 Team Junost (@team_junost__rus) — 207.26 (SP 78.92 | FS 128.34)\n🥈 Team Mistral (@team_mistral_rus) — 196.88 (SP 76.53 | FS 120.35)\n🥉 Team Idel (@team_idel_rus) — 189.07 (SP 70.08 | FS 118.99)\n4. Team Zhemchuzhina (@zhemchuzhina_team) — 188.68 (SP 72.56 | FS 116.12)\n5. Team Sunrise-1 (@team_sunrise_rus) — 187.69 (SP 67.80 | FS 119.89)\n6. Team Ledokol (@team_ledokol) — 162.44 (SP 62.32 | FS 100.12)\n7. Team Frivolete (@frivolete_team) — 162.38 (SP 60.24 | FS 102.14)\n8. Team Quick Step (@_quick_step) — 162.25 (SP 63.54 | FS 98.71)\n9. Team Sozvezdie (@teamsozvezdie) — 160.60 (SP 63.84 | FS 96.76)\n10. Team Sibiriya — 159.38 (SP 57.17 | FS 102.21)\n11. Team Sunrise-3 (@team_sunrise_3_junior) — 157.15 (SP 56.92 | FS 100.23)\n12. Team Twinkle Ice (@team.twinkleice) — 154.38 (SP 59.38 | FS 95.00)\n13. Team Ice Line — 147.78 (SP 56.78 | FS 91.00)\n14. Team Zvezda (@team_zvezda_junior) — 140.11 (SP 49.91 | FS 90.20)\n15. Team Arabesque (@teams.arabesque) — 139.76 (SP 49.62 | FS 90.14)\n16. Team Pirouette Plus (@team.pirouette_plus) — 136.60 (SP 49.62 | FS 86.98)\n17. Team Yamal (@team__yamal__) — 132.07 (SP 53.02 | FS 79.05)\n18. Team Sonata — 131.60 (SP 47.32 | FS 84.28)\n19. Team Strelki — 128.32 (SP 48.60 | FS 79.72)\n20. Team Olympisky (@team.olympisky) — 126.68 (SP 50.22 | FS 76.46)\n21. Team Millennium — 124.49 (SP 42.10 | FS 82.39)\n22. Team Diamonds (@teamdiamonds_estonia) — 111.09 (SP 40.67 | FS 70.42)\n23. Team Siverko (@team_siverko) — 102.48 (SP 39.41 | FS 63.07)\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #VolgaCup #RussianSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamJunost #TeamMistral #TeamIdel #TeamZhemchuzhina #TeamSunrise1 #TeamLedokol",
+   "caption_file": "volga-cup_junior_fs_caption.txt"
   }
  ],
  "comptes_manquants": [
@@ -30,6 +55,7 @@
   "@team.pirouette_plus",
   "@team.twinkleice",
   "@team__yamal__",
+  "@team_elegia",
   "@team_idel_rus",
   "@team_junost__rus",
   "@team_ledokol",
