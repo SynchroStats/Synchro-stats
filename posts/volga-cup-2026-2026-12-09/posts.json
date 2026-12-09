@@ -1,0 +1,27 @@
+{
+ "competition": "Volga Cup",
+ "compId": "1794997918699.4499",
+ "format": "jour",
+ "jour": "2026-12-09",
+ "segments": "Senior Free Skate",
+ "posts": [
+  {
+   "titre": "Senior Free Skate",
+   "images": [
+    "volga-cup_senior_fs_0_total.png",
+    "volga-cup_senior_fs_1_scores.png",
+    "volga-cup_senior_fs_2_judges.png",
+    "volga-cup_senior_fs_3_elements.png"
+   ],
+   "legende": "🏆 Volga Cup — Senior Final Results 🇷🇺\n📍 6-9 Dec 2026 · Togliatti\n\n🥇 Team Quick Step (@_quick_step) — 193.70 (SP 64.44 | FS 129.26)\n🥈 Team Zhemchuzhina (@zhemchuzhina_team) — 190.93 (SP 69.25 | FS 121.68)\n🥉 Team Elegia (@team_elegia) — 163.48 (SP 56.80 | FS 106.68)\n\n👉 Swipe: final standings → Free Skate leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n📊 SZN RK (on each TOTAL) = that score's rank among every team's best score this season — national & regional events only (domestic scores aren't comparable to international ones).\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #VolgaCup #RussianSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamQuickStep #TeamZhemchuzhina #TeamElegia",
+   "caption_file": "volga-cup_senior_fs_caption.txt"
+  }
+ ],
+ "comptes_manquants": [],
+ "comptes_utilises": [
+  "@_quick_step",
+  "@team_elegia",
+  "@zhemchuzhina_team"
+ ],
+ "comptes_invalides": []
+}
