@@ -7894,7 +7894,8 @@ if (rang === 1) rankBadge = rang;
             const cols=[['WC','World Ch.',1],['CS','Challenger Series',2],['IC','International',2]];
             const th='padding:6px 4px;font-size:.72em;font-weight:700;color:#8a8aa8;text-align:center;';
             let h=`<div style="overflow-x:auto;margin-top:10px;"><table style="width:100%;border-collapse:separate;border-spacing:0 4px;font-variant-numeric:tabular-nums;">
-                <tr><th style="${th}text-align:left;">Season</th>`+cols.map(([t,lab,k])=>`<th colspan="${k}" style="${th}">${lab}</th>`).join('')+`<th style="${th}text-align:right;">Points</th></tr>`;
+                <tr><th style="${th}text-align:left;">Season</th>`+cols.map(([t,lab,k])=>`<th colspan="${k}" style="${th}">${lab}</th>`).join('')+`<th style="${th}text-align:right;">Points</th></tr>`
+                +`<tr><th></th>`+cols.map(([t,,k])=>k>1?['1st','2nd'].map(x=>`<th style="${th}padding-top:0;font-weight:600;color:#a8a8c0;">${x}</th>`).join(''):`<th></th>`).join('')+`<th></th></tr>`;
             WS1216.seasons.forEach(([s,f])=>{
                 const cells=[];
                 cols.forEach(([t,,k])=>{
