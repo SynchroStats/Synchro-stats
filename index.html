@@ -7589,43 +7589,222 @@ if (rang === 1) rankBadge = rang;
             else { switchTab('calendrier'); }
         }
 
-        // ── ISU World Standings Synchro 12-16 (données officielles, snapshot) ──
-        // [nom, nation, points] triés par points décroissants. Rangs recalculés à l'affichage (ex-aequo partagés).
+        // ── World Standings Synchro 12-16, saison 2026/27 (calcul SynchroStats, règles ISU Communication 2813) ──
         const WS1216 = {
-            asofSenior: '11 Apr 2026', asofJunior: '01 Apr 2026',
+            updated: '09 Dec 2026',
+            isuAsof: {Senior: '11 Apr 2026', Junior: '01 Apr 2026'},
+            // Saisons de la fenêtre 2026/27 et leur coefficient (ISU Communication 2813, B.2.5)
+            seasons: [['2026/27', 1], ['2025/26', 1], ['2024/25', 0.7]],
+            // Compétitions 2026/27 éligibles : {name, date, cat:'Senior'|'Junior', type:'WC'|'CS'|'IC', places:{'Team X':place}}
+            events: [],
             senior: [
-                ['Team Unique','FIN',3596],['Team Les Supremes','CAN',3590],['Team Helsinki Rockettes','FIN',3477],['Team Haydenettes','USA',3059],['Team Ice on Fire','ITA',2772],['Team Berlin 1','GER',2675],['Team Skyliners','USA',2491],['Team Nova Senior','CAN',2454],['Team Passion','HUN',2410],['Team Ice Fire Senior','POL',2015],['Team Marigold Ice Unity','FIN',1982],['Team Lumineers','FIN',1750],['Team Olympia','CZE',1635],['Team United Angels','GER',1548],['Team NEXXICE','CAN',1429],['Team Ice United','NED',1427],['Team Starlight Elite','SUI',1357],['Team Hot Shivers','ITA',1240],['Team Jingu Ice Messengers','JPN',1166],['Team Miami University','USA',1143],['Team Cool Dreams','SUI',1113],['Team Zoulous','FRA',1108],['Team Inspire','SWE',1046],['Team Teams Elite Senior','USA',838],['Team Icicles Senior','GBR',835],['Team Skating Graces','GER',826],['Team Ice Storm','AUS',454],['Team Hayden Select','USA',425],['Team Zagreb Snowflakes','CRO',383],['Team Illumination','NED',331],['Team Fusion Elite 12','ESP',275],['Team Unity','AUS',253],['Team Colibris Vienna Senior','AUT',250],['Team Fusion','ESP',218],['Team Darlings','CZE',164],['Team NEXXICE Senior Elite 12','CAN',158],['Team Zagreb Snowflakes Elite 12','CRO',148],['Team Ice Storm Thunder Elite 12','AUS',127],['Team Bosphorus Senior','TUR',120],['Team Nova Elite 12','AUS',115],['Team Cosmos','TUR',71]
+                ["Team Unique","FIN",{"2025/26":[612,420,340,250,250],"2024/25":[756,378,340,250,0]}],
+                ["Team Les Supremes","CAN",{"2025/26":[840,420,420,250,0],"2024/25":[612,420,378,250,0]}],
+                ["Team Helsinki Rockettes","FIN",{"2025/26":[680,378,378,250,225],"2024/25":[840,420,306,0,0]}],
+                ["Team Haydenettes","USA",{"2025/26":[756,378,340,225,0],"2024/25":[680,340,340,0,0]}],
+                ["Team Ice on Fire","ITA",{"2025/26":[402,276,223,225,182],"2024/25":[496,340,306,164,0]}],
+                ["Team Berlin 1","GER",{"2025/26":[446,306,0,250,203],"2024/25":[446,276,0,203,0]}],
+                ["Team Skyliners","USA",{"2025/26":[496,340,276,203,0],"2024/25":[402,306,248,203,0]}],
+                ["Team Nova Senior","CAN",{"2025/26":[551,340,248,0,0],"2024/25":[551,276,0,250,0]}],
+                ["Team Passion","HUN",{"2025/26":[325,248,248,148,0],"2024/25":[325,276,248,225,182]}],
+                ["Team Ice Fire Senior","POL",{"2025/26":[237,223,201,182,182],"2024/25":[264,248,181,182,0]}],
+                ["Team Marigold Ice Unity","FIN",{"2025/26":[0,420,276,203,0],"2024/25":[0,420,420,225,0]}],
+                ["Team Lumineers","FIN",{"2025/26":[0,378,0,225,225],"2024/25":[0,378,306,0,0]}],
+                ["Team Olympia","CZE",{"2025/26":[264,181,0,203,133],"2024/25":[293,201,0,203,148]}],
+                ["Team United Angels","GER",{"2025/26":[173,0,0,148,0],"2024/25":[214,248,201,182,0]}],
+                ["Team NEXXICE","CAN",{"2025/26":[0,306,306,0,0],"2024/25":[0,378,0,225,0]}],
+                ["Team Ice United","NED",{"2025/26":[126,181,163,164,0],"2024/25":[237,163,0,148,0]}],
+                ["Team Starlight Elite","SUI",{"2025/26":[0,201,0,164,148],"2024/25":[173,201,0,203,133]}],
+                ["Team Hot Shivers","ITA",{"2025/26":[293,181,0,0,0],"2024/25":[0,223,223,0,0]}],
+                ["Team Jingu Ice Messengers","JPN",{"2025/26":[192,201,0,0,0],"2024/25":[362,201,0,0,0]}],
+                ["Team Miami University","USA",{"2025/26":[0,306,0,164,0],"2024/25":[0,276,223,0,0]}],
+                ["Team Cool Dreams","SUI",{"2025/26":[214,163,0,182,120],"2024/25":[0,181,0,133,120]}],
+                ["Team Zoulous","FRA",{"2025/26":[156,163,0,133,0],"2024/25":[192,181,0,0,0]}],
+                ["Team Inspire","SWE",{"2025/26":[362,276,0,203,0]}],
+                ["Team Teams Elite Senior","USA",{"2025/26":[0,248,201,164,0],"2024/25":[0,0,0,225,0]}],
+                ["Team Icicles Senior","GBR",{"2025/26":[140,223,223,0,0],"2024/25":[156,0,0,0,0]}],
+                ["Team Skating Graces","GER",{"2025/26":[0,0,0,182,0],"2024/25":[0,223,0,164,164]}],
+                ["Team Ice Storm","AUS",{"2025/26":[0,0,0,164,0],"2024/25":[0,163,0,0,0]}],
+                ["Team Hayden Select","USA",{"2024/25":[0,0,0,250,0]}],
+                ["Team Zagreb Snowflakes","CRO",{"2024/25":[113,0,0,182,0]}],
+                ["Team Illumination","NED",{"2024/25":[0,0,0,120,0]}],
+                ["Team Fusion Elite 12","ESP",{"2025/26":[0,0,0,133,0]}],
+                ["Team Unity","AUS",{"2025/26":[113,0,0,0,0],"2024/25":[140,0,0,0,0]}],
+                ["Team Colibris Vienna Senior","AUT",{"2025/26":[102,0,0,148,0]}],
+                ["Team Fusion","ESP",{"2025/26":[92,0,0,0,0],"2024/25":[126,0,0,0,0]}],
+                ["Team Darlings","CZE",{"2024/25":[0,0,0,164,0]}],
+                ["Team Zagreb Snowflakes Elite 12","CRO",{"2024/25":[0,0,0,148,0]}],
+                ["Team Bosphorus Senior","TUR",{"2025/26":[0,0,0,120,0]}]
             ],
             junior: [
-                ['Team Helsinki Fintastic Junior','FIN',2650],['Team Teams Elite Junior','USA',2574],['Team Valley Bay Synchro Junior','FIN',2299],['Team Skyliners Junior','USA',2280],['Team Les Supremes Junior','CAN',1900],['Team NEXXICE Junior','CAN',1733],['Team Spirit Junior','SWE',1517],['Team Starlight Junior','SUI',1497],['Team Hot Shivers Junior','ITA',1456],['Team Dream Edges Junior','FIN',1446],['Team Ice Fire Junior','POL',1437],['Team Lexettes Junior','USA',1408],['Team Seaside Junior','SWE',1340],['Team Mystique Junior','FIN',1241],['Team Nova Junior','CAN',1235],['Team Musketeers Junior','FIN',1208],['Team Ladybirds Junior','ITA',1127],['Team Icicles Junior','GBR',1112],['Team Image Junior','USA',1092],['Team Cool Dreams Junior','SUI',1084],['Team Kometa Junior','CZE',964],['Team Ice Ignite Junior','CAN',961],['Team Northernettes Junior','USA',949],['Team Gold Ice Junior','CAN',877],['Team Reflections Junior','FIN',863],['Team Fond du Lac Blades Junior','USA',862],['Team Jingu Ice Messengers Junior','JPN',756],['Team Prima Junior','CAN',743],['Team Harmonia Junior','CZE',646],['Team Berlin Junior','GER',617],['Team Moonlights Junior','SWE',579],['Team UTE Synchro Junior','HUN',571],['Team Colibris Vienna Junior','AUT',555],['Team Ice Steps Junior','FIN',534],['Team Magic Junior','HUN',515],['Team Solway Stars Junior','GBR',489],['Team Hockettes Junior','USA',464],['Team DC EDGE Junior','USA',425],["Team Jeanne D'Arc Junior",'FRA',413],['Team Festa Aboensia Junior','FIN',410],['Team Le Soleil Junior','POL',396],['Team Illuminettes Junior','NED',388],['Team Stella Polaris Junior','FIN',383],['Team Sun City Swing Junior','FIN',379],['Team Mirum Junior','ESP',369],['Team Passion Junior','HUN',358],['Team Ice Infinity Junior','FIN',329],['Team Zagreb Snowflakes Junior','CRO',292],['Team Crystallettes Junior','USA',292],['Team Ice Sparkles Junior','ITA',242],['Team Diamonds Junior','EST',240],['Team Fireblades Junior','FIN',224],['Team Odyssee Junior','FRA',224],['Team Pingvin Junior','HUN',214],['Team Bosphorus Junior','TUR',176],['Team Amber Junior','LAT',165],['Team Ice on Fire Junior','ITA',162],['Team Gemini Junior','CZE',148],['Team Southern Sky Junior','AUS',132],['Team Frostwork Junior','HUN',131],['Team Ice Dancing Flames Junior','POL',131],['Team Titanium Junior','NZL',124],['Team Munich Destiny Junior','GER',118],['Team Eternity Junior','SWE',118],['Team Estreija Junior','FIN',106],['Team Golden Roses Junior','TUR',106],['Team Iceskateers Elite Junior','AUS',96],['Team Starlights Junior','USA',92],['Team Majestic Ice Junior','AUS',63],['Team Elite Junior','TUR',53]
-            ]
+                ["Team Helsinki Fintastic Junior","FIN",{"2025/26":[600,300,300,200,0],"2024/25":[540,300,270,0,0]}],
+                ["Team Teams Elite Junior","USA",{"2025/26":[394,300,300,200,0],"2024/25":[600,300,300,180,0]}],
+                ["Team Valley Bay Synchro Junior","FIN",{"2025/26":[540,270,219,180,0],"2024/25":[394,300,270,0,0]}],
+                ["Team Skyliners Junior","USA",{"2025/26":[486,270,243,180,0],"2024/25":[486,243,197,162,0]}],
+                ["Team Les Supremes Junior","CAN",{"2025/26":[437,270,243,0,0],"2024/25":[437,270,243,0,0]}],
+                ["Team NEXXICE Junior","CAN",{"2025/26":[354,219,0,200,0],"2024/25":[0,219,197,0,0]}],
+                ["Team Spirit Junior","SWE",{"2025/26":[319,159,0,200,0],"2024/25":[287,159,0,131,0]}],
+                ["Team Starlight Junior","SUI",{"2025/26":[232,143,0,180,118],"2024/25":[258,143,143,106,0]}],
+                ["Team Hot Shivers Junior","ITA",{"2025/26":[137,116,0,162,131],"2024/25":[188,177,0,106,0]}],
+                ["Team Dream Edges Junior","FIN",{"2025/26":[0,270,177,200,0],"2024/25":[0,270,0,200,0]}],
+                ["Team Ice Fire Junior","POL",{"2025/26":[287,143,143,200,118],"2024/25":[169,143,116,118,0]}],
+                ["Team Lexettes Junior","USA",{"2025/26":[0,243,0,180,180],"2024/25":[0,219,197,200,0]}],
+                ["Team Seaside Junior","SWE",{"2025/26":[258,197,129,0,0],"2024/25":[354,243,159,0,0]}],
+                ["Team Mystique Junior","FIN",{"2025/26":[0,219,197,146,0],"2024/25":[0,177,0,200,0]}],
+                ["Team Nova Junior","CAN",{"2025/26":[0,177,143,0,0],"2024/25":[319,243,0,200,0]}],
+                ["Team Musketeers Junior","FIN",{"2025/26":[0,243,0,200,162],"2024/25":[0,0,0,180,146]}],
+                ["Team Ladybirds Junior","ITA",{"2025/26":[0,129,0,200,146],"2024/25":[153,129,0,96,0]}],
+                ["Team Icicles Junior","GBR",{"2025/26":[209,197,159,0,0],"2024/25":[209,0,0,146,0]}],
+                ["Team Image Junior","USA",{"2025/26":[0,219,197,118,0],"2024/25":[0,219,177,162,0]}],
+                ["Team Cool Dreams Junior","SUI",{"2025/26":[169,129,0,131,106],"2024/25":[0,129,129,118,0]}],
+                ["Team Kometa Junior","CZE",{"2025/26":[188,116,0,146,0],"2024/25":[0,159,0,162,0]}],
+                ["Team Ice Ignite Junior","CAN",{"2025/26":[0,0,0,180,146],"2024/25":[0,177,0,180,0]}],
+                ["Team Northernettes Junior","USA",{"2025/26":[0,159,0,180,0],"2024/25":[0,197,0,200,0]}],
+                ["Team Gold Ice Junior","CAN",{"2025/26":[0,0,0,200,200],"2024/25":[0,0,0,162,162]}],
+                ["Team Reflections Junior","FIN",{"2025/26":[0,0,0,162,131],"2024/25":[0,0,0,180,118]}],
+                ["Team Fond du Lac Blades Junior","USA",{"2025/26":[0,177,0,162,0],"2024/25":[0,219,0,180,0]}],
+                ["Team Jingu Ice Messengers Junior","JPN",{"2025/26":[153,129,0,0,0],"2024/25":[232,143,0,0,0]}],
+                ["Team Prima Junior","CAN",{"2025/26":[0,0,0,180,131],"2024/25":[0,0,0,162,146]}],
+                ["Team Harmonia Junior","CZE",{"2024/25":[137,0,0,96,96]}],
+                ["Team Berlin Junior","GER",{"2025/26":[124,0,0,146,0],"2024/25":[111,116,0,0,0]}],
+                ["Team Moonlights Junior","SWE",{"2025/26":[0,177,0,180,0],"2024/25":[0,116,0,106,0]}],
+                ["Team UTE Synchro Junior","HUN",{"2025/26":[0,0,0,180,162],"2024/25":[0,0,0,146,0]}],
+                ["Team Colibris Vienna Junior","AUT",{"2025/26":[100,0,0,131,118],"2024/25":[100,0,0,106,0]}],
+                ["Team Ice Steps Junior","FIN",{"2025/26":[0,0,0,146,0],"2024/25":[0,0,0,146,131]}],
+                ["Team Magic Junior","HUN",{"2024/25":[124,0,0,0,0]}],
+                ["Team Solway Stars Junior","GBR",{"2024/25":[0,0,0,106,0]}],
+                ["Team Hockettes Junior","USA",{"2025/26":[0,0,0,162,0],"2024/25":[0,0,0,200,0]}],
+                ["Team DC EDGE Junior","USA",{"2025/26":[0,0,0,162,0],"2024/25":[0,0,0,180,0]}],
+                ["Team Jeanne D'Arc Junior","FRA",{"2025/26":[111,0,0,131,0],"2024/25":[90,0,0,0,0]}],
+                ["Team Festa Aboensia Junior","FIN",{"2025/26":[0,159,0,0,0],"2024/25":[0,159,0,0,0]}],
+                ["Team Le Soleil Junior","POL",{"2025/26":[0,116,0,162,0],"2024/25":[0,0,0,118,0]}],
+                ["Team Illuminettes Junior","NED",{"2025/26":[66,0,0,131,118],"2024/25":[73,0,0,0,0]}],
+                ["Team Stella Polaris Junior","FIN",{"2025/26":[0,0,0,162,0],"2024/25":[0,0,0,131,0]}],
+                ["Team Sun City Swing Junior","FIN",{"2025/26":[0,0,0,146,0],"2024/25":[0,0,0,131,0]}],
+                ["Team Mirum Junior","ESP",{"2025/26":[90,0,0,106,0],"2024/25":[81,0,0,0,0]}],
+                ["Team Passion Junior","HUN",{"2025/26":[81,0,0,146,131]}],
+                ["Team Ice Infinity Junior","FIN",{"2025/26":[0,0,0,131,0],"2024/25":[0,0,0,131,0]}],
+                ["Team Zagreb Snowflakes Junior","CRO",{"2025/26":[53,0,0,106,0],"2024/25":[66,0,0,0,0]}],
+                ["Team Crystallettes Junior","USA",{"2025/26":[0,0,0,146,0],"2024/25":[0,0,0,146,0]}],
+                ["Team Ice Sparkles Junior","ITA",{"2025/26":[0,0,0,146,96]}],
+                ["Team Diamonds Junior","EST",{"2025/26":[48,0,0,96,96]}],
+                ["Team Fireblades Junior","FIN",{"2025/26":[0,0,0,106,0],"2024/25":[0,0,0,118,0]}],
+                ["Team Odyssee Junior","FRA",{"2025/26":[0,0,0,118,106]}],
+                ["Team Pingvin Junior","HUN",{"2025/26":[0,0,0,118,0],"2024/25":[0,0,0,96,0]}],
+                ["Team Bosphorus Junior","TUR",{"2025/26":[43,0,0,96,0]}],
+                ["Team Amber Junior","LAT",{"2025/26":[59,0,0,0,0],"2024/25":[0,0,0,106,0]}],
+                ["Team Ice on Fire Junior","ITA",{"2025/26":[0,0,0,162,0]}],
+                ["Team Southern Sky Junior","AUS",{"2025/26":[73,0,0,0,0],"2024/25":[59,0,0,0,0]}],
+                ["Team Frostwork Junior","HUN",{"2024/25":[0,0,0,131,0]}],
+                ["Team Ice Dancing Flames Junior","POL",{"2025/26":[0,0,0,131,0]}],
+                ["Team Munich Destiny Junior","GER",{"2024/25":[0,0,0,118,0]}],
+                ["Team Eternity Junior","SWE",{"2025/26":[0,0,0,118,0]}],
+                ["Team Estreija Junior","FIN",{"2025/26":[0,0,0,106,0]}],
+                ["Team Golden Roses Junior","TUR",{"2025/26":[0,0,0,106,0]}],
+                ["Team Iceskateers Elite Junior","AUS",{"2025/26":[0,0,0,96,0]}],
+                ["Team Elite Junior","TUR",{"2024/25":[53,0,0,0,0]}]
+            ],
         };
-        let _ws1216cat = 'Senior';
-        function ws1216setCat(c){ _ws1216cat=c; afficherWorldStandings1216(); }
+        // Barème ISU Communication 2813 (B.4) — points par place
+        const WS1216_PTS = {
+            Senior: { WC:[850,760,680,610,550,500,460,420,380,340,300,260,230,200,180,160,140,120,110,100],
+                      CS:[500,450,400,360,320,280,240,210,180,150], IC:[250,225,200,180,165,150,135,120] },
+            Junior: { WC:[600,540,490,450,410,370,340,310,280,250,220,190,160,140,120,110,100,90,80,70],
+                      CS:[300,270,245,220,200,180,160,140,120,100], IC:[200,180,160,140,125,110,100,90] }
+        };
+        const WS1216_TYPES = [['WC','World Ch.'],['CS','Challenger'],['IC','International']];
+        // Limites : par saison (WC 1, CS 2, IC 2) puis sur la fenêtre de 3 saisons (WC 2, CS 4, IC 4)
+        const WS1216_LIM_SEASON = {WC:1, CS:2, IC:2}, WS1216_LIM_PERIOD = {WC:2, CS:4, IC:4};
+
+        function ws1216Rows(cat){
+            const fac = Object.fromEntries(WS1216.seasons);
+            const base = cat==='Senior' ? WS1216.senior : WS1216.junior;
+            const teams = new Map();
+            base.forEach(([n,nat,r])=>{
+                const items=[];
+                Object.entries(r).forEach(([s,v])=>{
+                    ['WC','CS','CS','IC','IC'].forEach((t,i)=>{ if(v[i]) items.push({s,t,raw:v[i],ev:''}); });
+                });
+                teams.set(n,{n,nat,items});
+            });
+            // Résultats 2026/27 ajoutés compétition par compétition
+            (WS1216.events||[]).filter(e=>e.cat===cat).forEach(e=>{
+                Object.entries(e.places).forEach(([n,[pl,nat]])=>{
+                    const pts=(WS1216_PTS[cat][e.type]||[])[pl-1]; if(!pts) return;
+                    if(!teams.has(n)) teams.set(n,{n,nat,items:[]});
+                    teams.get(n).items.push({s:'2026/27',t:e.type,raw:pts,ev:e.name,pl});
+                });
+            });
+            const rows=[...teams.values()].map(tm=>{
+                tm.items.forEach(it=>{ it.w=Math.round(it.raw*(fac[it.s]??0)); it.ok=false; });
+                ['WC','CS','IC'].forEach(t=>{
+                    const ofType=tm.items.filter(it=>it.t===t);
+                    // meilleurs résultats par saison
+                    const perSeason=[];
+                    WS1216.seasons.forEach(([s])=>{
+                        perSeason.push(...ofType.filter(it=>it.s===s).sort((a,b)=>b.w-a.w).slice(0,WS1216_LIM_SEASON[t]));
+                    });
+                    perSeason.sort((a,b)=>b.w-a.w).slice(0,WS1216_LIM_PERIOD[t]).forEach(it=>it.ok=true);
+                });
+                const per={}; WS1216.seasons.forEach(([s])=>per[s]=0);
+                let total=0; tm.items.forEach(it=>{ if(it.ok){ total+=it.w; per[it.s]+=it.w; } });
+                return {...tm,total,per};
+            }).filter(r=>r.total>0).sort((a,b)=>b.total-a.total||a.n.localeCompare(b.n));
+            let prev=null,rk=0; rows.forEach((r,i)=>{ if(r.total!==prev) rk=i+1; r.rank=rk; prev=r.total; });
+            return rows;
+        }
+
+        let _ws1216cat = 'Senior', _ws1216open = null;
+        function ws1216setCat(c){ _ws1216cat=c; _ws1216open=null; afficherWorldStandings1216(); }
+        function ws1216toggle(i){ _ws1216open = (_ws1216open===i?null:i); afficherWorldStandings1216(); }
         function afficherWorldStandings1216(){
             const host=document.getElementById('ws1216-content'); if(!host) return;
             const cat=_ws1216cat||'Senior';
-            const data = cat==='Senior'?WS1216.senior:WS1216.junior;
-            const asof = cat==='Senior'?WS1216.asofSenior:WS1216.asofJunior;
+            const rows=ws1216Rows(cat);
             const medal=['🥇','🥈','🥉'];
-            let h=`<div style="margin-bottom:14px;"><div style="color:#1e3c72;font-size:1.8em;font-weight:800;line-height:1.2;">🏅 ISU World Standings</div>
-                <div style="color:#7a7a99;font-size:.9em;margin-top:5px;">Synchro 12-16 · official ISU ranking · as of ${asof}</div></div>`;
-            h+=`<div style="display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap;">`+['Senior','Junior'].map(k=>`<button onclick="ws1216setCat('${k}')" style="padding:9px 22px;border-radius:22px;cursor:pointer;font-weight:700;font-size:.95em;border:2px solid #667eea;background:${k===cat?'#667eea':'#fff'};color:${k===cat?'#fff':'#667eea'};">${k}</button>`).join('')+`</div>`;
-            let prevPts=null,prevRank=0;
+            const nEv=(WS1216.events||[]).filter(e=>e.cat===cat).length;
+            const seasonLbl=([s,f])=>`${s}${f<1?` <span style="opacity:.7;">×${Math.round(f*100)}%</span>`:''}`;
+            let h=`<div style="margin-bottom:14px;"><div style="color:#1e3c72;font-size:1.8em;font-weight:800;line-height:1.2;">🏅 World Standings 2026/27</div>
+                <div style="color:#7a7a99;font-size:.9em;margin-top:5px;">Synchro 12-16 · SynchroStats calculation (unofficial) · updated ${WS1216.updated}</div></div>`;
+            h+=`<div style="display:flex;gap:8px;margin:14px 0 14px;flex-wrap:wrap;">`+['Senior','Junior'].map(k=>`<button onclick="ws1216setCat('${k}')" style="padding:9px 22px;border-radius:22px;cursor:pointer;font-weight:700;font-size:.95em;border:2px solid #667eea;background:${k===cat?'#667eea':'#fff'};color:${k===cat?'#fff':'#667eea'};">${k}</button>`).join('')+`</div>`;
+            h+=`<div style="font-size:.82em;color:#55557a;background:#f3f4ff;border:1px solid #e0e3fb;border-radius:10px;padding:9px 12px;margin-bottom:14px;max-width:720px;line-height:1.5;">
+                Points from the last three seasons: ${WS1216.seasons.map(seasonLbl).join(' · ')}.
+                ${nEv? `${nEv} eligible 2026/27 event${nEv>1?'s':''} counted so far.` : `No eligible 2026/27 event yet: everyone starts the season at 0 for 2026/27.`}
+                Tap a team for the detail.</div>`;
             h+=`<div style="display:flex;flex-direction:column;gap:6px;max-width:720px;">`;
-            data.forEach((row,i)=>{ const nom=row[0],nat=row[1],pts=row[2];
-                const rank=(prevPts!==null&&pts===prevPts)?prevRank:i+1; prevPts=pts; prevRank=rank;
-                const top=rank<=3;
-                h+=`<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:11px;background:${top?'linear-gradient(135deg,#fff8e1,#ffe4b3)':'#f7f7fc'};border:1px solid ${top?'#e0b000':'#ececf5'};">
-                    <div style="width:32px;text-align:center;font-weight:800;font-size:${top?'1.3em':'1em'};color:${top?'#b8901a':'#9090ab'};">${top?medal[rank-1]:rank}</div>
-                    <div style="font-size:1.25em;">${s9flag(nat)||'🏳️'}</div>
-                    <div style="flex:1;min-width:0;font-weight:700;color:#1e2a4a;">${nom}</div>
-                    <div style="font-size:.78em;color:#9090ab;font-weight:600;margin-right:4px;">${nat}</div>
-                    <div style="font-weight:800;color:#1e3c72;font-size:1.05em;min-width:48px;text-align:right;">${pts}</div>
-                </div>`;
+            rows.forEach((r,i)=>{
+                const top=r.rank<=3, open=_ws1216open===i;
+                const pills=WS1216.seasons.map(([s,f])=>`<span style="display:inline-flex;gap:4px;align-items:baseline;padding:2px 8px;border-radius:9px;background:${r.per[s]?'#eef0ff':'#f4f4f8'};color:${r.per[s]?'#3b3f8f':'#a0a0b8'};font-size:.74em;font-weight:700;white-space:nowrap;">${s}${f<1?' ×'+Math.round(f*100)+'%':''}<b style="font-weight:800;">${r.per[s]}</b></span>`).join('');
+                h+=`<div onclick="ws1216toggle(${i})" style="cursor:pointer;padding:10px 14px;border-radius:11px;background:${top?'linear-gradient(135deg,#fff8e1,#ffe4b3)':'#f7f7fc'};border:1px solid ${top?'#e0b000':'#ececf5'};">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:32px;text-align:center;font-weight:800;font-size:${top?'1.3em':'1em'};color:${top?'#b8901a':'#9090ab'};">${top?medal[r.rank-1]:r.rank}</div>
+                        <div style="font-size:1.25em;">${s9flag(r.nat)||'🏳️'}</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="font-weight:700;color:#1e2a4a;">${r.n}</div>
+                            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">${pills}</div>
+                        </div>
+                        <div style="font-weight:800;color:#1e3c72;font-size:1.1em;min-width:52px;text-align:right;">${r.total}</div>
+                    </div>`;
+                if(open){
+                    h+=`<div style="margin:10px 0 2px 44px;font-size:.8em;color:#44446a;line-height:1.7;">`;
+                    WS1216.seasons.forEach(([s,f])=>{
+                        const its=r.items.filter(it=>it.s===s);
+                        const parts=WS1216_TYPES.map(([t,lab])=>{
+                            const v=its.filter(it=>it.t===t).sort((a,b)=>b.w-a.w);
+                            if(!v.length) return '';
+                            return `<span style="margin-right:12px;"><span style="color:#9090ab;">${lab}</span> `+v.map(it=>{
+                                const txt=(f<1?`${it.w} <span style="color:#a0a0b8;">(${it.raw})</span>`:`${it.w}`)+(it.ev?` <span style="color:#9090ab;">${it.ev}${it.pl?' #'+it.pl:''}</span>`:'');
+                                return it.ok?`<b>${txt}</b>`:`<s style="color:#b0b0c4;" title="Not counted">${txt}</s>`;
+                            }).join(', ')+`</span>`;
+                        }).join('');
+                        h+=`<div><b style="color:#1e3c72;">${s}${f<1?' ×'+Math.round(f*100)+'%':''}</b> · ${parts||'<span style="color:#b0b0c4;">—</span>'}</div>`;
+                    });
+                    h+=`</div>`;
+                }
+                h+=`</div>`;
             });
             h+=`</div>`;
-            h+=`<div style="font-size:.76em;color:#9090ab;margin-top:14px;max-width:720px;line-height:1.5;">Source: ISU World Standings, Synchronized Skating (snapshot). Points count over three seasons — current &amp; intermediate 100%, previous 70%. Updated after each eligible event.</div>`;
+            h+=`<div style="font-size:.76em;color:#9090ab;margin-top:14px;max-width:720px;line-height:1.5;">Unofficial SynchroStats calculation following ISU Communication 2813: current &amp; intermediate seasons 100%, previous season 70%; per season the best World Ch., 2 best Challenger Series and 2 best International results count, over the three seasons the best 2 / 4 / 4. 2024/25 and 2025/26 points taken from the ISU World Standings (Senior as of ${WS1216.isuAsof.Senior}, Junior as of ${WS1216.isuAsof.Junior}); 2026/27 points added after each eligible event. 2023/24 results no longer count.</div>`;
             host.innerHTML=`<div style="background:#fff;border-radius:16px;padding:24px 22px;box-shadow:0 2px 14px rgba(30,30,80,0.12);">${h}</div>`;
         }
 
