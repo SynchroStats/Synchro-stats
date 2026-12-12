@@ -1,0 +1,42 @@
+{
+ "competition": "Santa Claus Cup",
+ "compId": "1794997918702.9362",
+ "format": "jour",
+ "jour": "2026-12-12",
+ "segments": "Junior Short Program",
+ "posts": [
+  {
+   "titre": "Junior Short Program",
+   "images": [
+    "santa-claus-cup_junior_sp_1_scores_1.png",
+    "santa-claus-cup_junior_sp_1_scores_2.png",
+    "santa-claus-cup_junior_sp_2_judges_1.png",
+    "santa-claus-cup_junior_sp_2_judges_2.png",
+    "santa-claus-cup_junior_sp_3_elements_1.png",
+    "santa-claus-cup_junior_sp_3_elements_2.png"
+   ],
+   "legende": "🏆 Santa Claus Cup — Junior Short Program 🇨🇿\n📍 12-13 Dec 2026 · Brno\n\n🥇 Team Skyliners (@skylinersjunior_usa) — 71.07 (Tech 39.72 | Pres 31.35)\n🥈 Team Image (@teamimagejunior) — 67.22 (Tech 37.62 | Pres 29.60)\n🥉 Team Mystique (@teammystiquehsk) — 64.62 (Tech 37.54 | Pres 29.08)\n4. Team Festa Aboensia (@festaaboensia) — 62.83 (Tech 36.22 | Pres 26.61)\n5. Team Spirit — 59.43 (Tech 34.73 | Pres 25.70)\n6. Team Teams Elite (@teamselitejrusa) — 58.95 (Tech 32.59 | Pres 28.36)\n7. Team Ice Fusion (@icefusionfin) — 56.32 (Tech 31.37 | Pres 24.95)\n8. Team Harmonia (@harmoniateamcze) — 48.81 (Tech 27.77 | Pres 21.04)\n9. Team Cool Dreams — 45.61 (Tech 25.66 | Pres 19.95)\n10. Team Ute Synchro (@ute_synchro) — 44.28 (Tech 24.99 | Pres 19.29)\n11. Team Starlight — 44.04 (Tech 25.25 | Pres 19.79)\n12. Team Passion (@teampassion_youth) — 37.14 (Tech 22.60 | Pres 17.54)\n13. Team Diamonds (@teamdiamonds_estonia) — 36.81 (Tech 21.19 | Pres 16.62)\n14. Team Kometa (@teamkometa_junior) — 36.37 (Tech 21.91 | Pres 19.46)\n15. Team Illuminettes (@team.illuminettes) — 31.71 (Tech 16.91 | Pres 15.80)\n\n👉 Swipe: full leaderboard → every judge → every element.\n\n📈 Follow every team's progression throughout the season on our website.\n\n🔗 Full results & stats: synchrostats.github.io\n\n⚠️ Scores compiled from official results — let us know if you spot any discrepancy!\n\n#SynchroSkating #SynchronizedSkating #SantaClausCup #CzechSynchro #SynchroStats #FigureSkating #SynchroFamily #IceSkating #TeamSkyliners #TeamImage #TeamMystique #TeamFestaAboensia #TeamSpirit #TeamTeamsElite",
+   "caption_file": "santa-claus-cup_junior_sp_caption.txt"
+  }
+ ],
+ "comptes_manquants": [
+  "Spirit Junior",
+  "Cool Dreams Junior",
+  "Starlight Junior"
+ ],
+ "comptes_utilises": [
+  "@festaaboensia",
+  "@harmoniateamcze",
+  "@icefusionfin",
+  "@skylinersjunior_usa",
+  "@team.illuminettes",
+  "@teamdiamonds_estonia",
+  "@teamimagejunior",
+  "@teamkometa_junior",
+  "@teammystiquehsk",
+  "@teampassion_youth",
+  "@teamselitejrusa",
+  "@ute_synchro"
+ ],
+ "comptes_invalides": []
+}
