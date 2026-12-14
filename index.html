@@ -7591,7 +7591,7 @@ if (rang === 1) rankBadge = rang;
 
         // ── World Standings Synchro 12-16, saison 2026/27 (calcul SynchroStats, règles ISU Communication 2813) ──
         const WS1216 = {
-            updated: '09 Dec 2026',
+            updated: '14 Dec 2026',
             isuAsof: {Senior: '11 Apr 2026', Junior: '01 Apr 2026'},
             // Fenêtres de 3 saisons et coefficients (ISU Communication 2813, B.2.5)
             windows: {
@@ -7601,7 +7601,17 @@ if (rang === 1) rankBadge = rang;
             preWeighted: {'2023/24': 0.7},  // points 2023/24 stockés tels qu'affichés par l'ISU (déjà ×70 %)
             // Compétitions 2026/27 éligibles, dans l'ordre chronologique :
             // {name:'Rouen', date:'2027-01-30', cat:'Senior'|'Junior', type:'WC'|'CS'|'IC', places:{'Team X':[place,'NAT']}}
-            events: [],
+            events: [
+                {name:'Santa Claus Cup', date:'2026-12-13', cat:'Senior', type:'IC', places:{
+                    'Team Helsinki Rockettes':[1,'FIN'], 'Team Unique':[2,'FIN'], 'Team Haydenettes':[3,'USA'], 'Team Teams Elite Senior':[4,'USA'],
+                    'Team Berlin 1':[5,'GER'], 'Team Cool Dreams':[6,'SUI'], 'Team Seaside':[7,'SWE'], 'Team Passion':[8,'HUN'],
+                    'Team Olympia':[9,'CZE'], 'Team Ice United':[10,'NED']}},
+                {name:'Santa Claus Cup', date:'2026-12-13', cat:'Junior', type:'IC', places:{
+                    'Team Skyliners Junior':[1,'USA'], 'Team Teams Elite Junior':[2,'USA'], 'Team Image Junior':[3,'USA'], 'Team Mystique Junior':[4,'FIN'],
+                    'Team Festa Aboensia Junior':[5,'FIN'], 'Team Spirit Junior':[6,'SWE'], 'Team Ice Fusion Junior':[7,'FIN'], 'Team Cool Dreams Junior':[8,'SUI'],
+                    'Team Starlight Junior':[9,'SUI'], 'Team UTE Synchro Junior':[10,'HUN'], 'Team Kometa Junior':[11,'CZE'], 'Team Harmonia Junior':[12,'CZE'],
+                    'Team Diamonds Junior':[13,'EST'], 'Team Passion Junior':[14,'HUN'], 'Team Illuminettes Junior':[15,'NED']}}
+            ],
             // Classement officiel ISU de fin de saison 2025/26 : [nom, nation, points]
             final: {
                 Senior: [
