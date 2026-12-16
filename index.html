@@ -8239,7 +8239,7 @@ if (rang === 1) rankBadge = rang;
             elementsOrdonnes.forEach(type => {
                 html += `<th style="padding:6px 8px;border:1px solid #ddd;text-align:center;font-size:0.8em;">${type}</th>`;
             });
-            html += '<th style="padding:6px 8px;border:1px solid #ddd;border-left:4px double #6b6ba3;text-align:center;font-size:0.8em;background:#e8e8f7;">Moyenne</th>';
+            html += `<th style="padding:6px 8px;border:1px solid #ddd;border-left:4px double #6b6ba3;text-align:center;font-size:0.8em;background:#e8e8f7;">${mode === 'goe' ? 'Moyenne' : 'Total'}</th>`;
             html += '</tr></thead><tbody>';
             
             equipesTriees.forEach((eq, idx) => {
@@ -8294,13 +8294,14 @@ if (rang === 1) rankBadge = rang;
                     }
                 });
 
-                // Colonne Moyenne (moyenne sur les éléments)
-                const _avgOf = (team) => { const els = team.elements || []; return els.length ? els.reduce((s, el) => s + elVal(el), 0) / els.length : 0; };
-                const _moy = _avgOf(eq);
+                // Colonne synthèse : addition en Normal, moyenne en GOE
+                const _sumOf = (team) => (team.elements || []).reduce((s, el) => s + elVal(el), 0);
+                const _valOf = (team) => { if (mode === 'goe') { const n = (team.elements || []).length; return n ? _sumOf(team) / n : 0; } return _sumOf(team); };
+                const _vv = _valOf(eq);
                 const _r2 = x => Math.round(x * 100) / 100;
-                const _rangTot = equipesTriees.filter(t => _r2(_avgOf(t)) > _r2(_moy)).length + 1;
+                const _rangTot = equipesTriees.filter(t => _r2(_valOf(t)) > _r2(_vv)).length + 1;
                 const _totClass = getRankCellClass(_rangTot);
-                html += `<td class="${_totClass}" style="padding:12px;border:1px solid #ddd;border-left:4px double #6b6ba3;text-align:center;font-weight:bold;"><div><strong>${mode === 'goe' ? (_moy > 0 ? '+' : '') + _moy.toFixed(2) : _moy.toFixed(2)}</strong></div><div style="font-size:0.85em;font-weight:600;">(${_rangTot})</div></td>`;
+                html += `<td class="${_totClass}" style="padding:12px;border:1px solid #ddd;border-left:4px double #6b6ba3;text-align:center;font-weight:bold;"><div><strong>${mode === 'goe' ? (_vv > 0 ? '+' : '') + _vv.toFixed(2) : _vv.toFixed(2)}</strong></div><div style="font-size:0.85em;font-weight:600;">(${_rangTot})</div></td>`;
 
                 html += `</tr>`;
             });
