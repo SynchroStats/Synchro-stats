@@ -4747,18 +4747,16 @@ function switchSubTab(section, tab) {
                 html += '</tr></thead><tbody>';
                 
                 totaux.forEach((eq, idx) => {
-                    const rang = idx + 1;
+                    const rang = rangExAequo(eq.total, totaux.map(t => t.total));
                     let rankBadge = '';
                     const bgClass = getRankCellClass(rang);
-                    
+
                     // Calculer le rang au PC
-                    const totauxPC = [...totaux].sort((a, b) => b.totalPC - a.totalPC);
-                    const rangPC = totauxPC.findIndex(t => t.nom === eq.nom) + 1;
+                    const rangPC = rangExAequo(eq.totalPC, totaux.map(t => t.totalPC));
                     const pcClass = getRankCellClass(rangPC);
-                    
+
                     // Calculer le rang au PL
-                    const totauxPL = [...totaux].sort((a, b) => b.totalPL - a.totalPL);
-                    const rangPL = totauxPL.findIndex(t => t.nom === eq.nom) + 1;
+                    const rangPL = rangExAequo(eq.totalPL, totaux.map(t => t.totalPL));
                     const plClass = getRankCellClass(rangPL);
                     
                     // scoreClass pour le total (identique à bgClass)
@@ -4808,18 +4806,16 @@ if (rang === 1) rankBadge = rang;
                 
                 const equipesPC = [...resPC.data.equipes].sort((a, b) => b.total - a.total);
                 equipesPC.forEach((eq, idx) => {
-                    const rang = idx + 1;
+                    const rang = rangExAequo(eq.total, equipesPC.map(e => e.total));
                     let rankBadge = '';
                     const bgClass = getRankCellClass(rang);
-                    
+
                     // Calculer le rang en Tech
-                    const equipesPCTech = [...equipesPC].sort((a, b) => b.tech - a.tech);
-                    const rangTech = equipesPCTech.findIndex(e => e.nom === eq.nom) + 1;
+                    const rangTech = rangExAequo(eq.tech, equipesPC.map(e => e.tech));
                     const techClass = getRankCellClass(rangTech);
-                    
+
                     // Calculer le rang en Prés
-                    const equipesPCPres = [...equipesPC].sort((a, b) => b.pres - a.pres);
-                    const rangPres = equipesPCPres.findIndex(e => e.nom === eq.nom) + 1;
+                    const rangPres = rangExAequo(eq.pres, equipesPC.map(e => e.pres));
                     const presClass = getRankCellClass(rangPres);
                     
                     // scoreClass pour le total PC
@@ -4866,18 +4862,16 @@ if (rang === 1) rankBadge = rang;
                 
                 const equipesPL = [...resPL.data.equipes].sort((a, b) => b.total - a.total);
                 equipesPL.forEach((eq, idx) => {
-                    const rang = idx + 1;
+                    const rang = rangExAequo(eq.total, equipesPL.map(e => e.total));
                     let rankBadge = '';
                     const bgClass = getRankCellClass(rang);
-                    
+
                     // Calculer le rang en Tech
-                    const equipesPLTech = [...equipesPL].sort((a, b) => b.tech - a.tech);
-                    const rangTech = equipesPLTech.findIndex(e => e.nom === eq.nom) + 1;
+                    const rangTech = rangExAequo(eq.tech, equipesPL.map(e => e.tech));
                     const techClass = getRankCellClass(rangTech);
-                    
+
                     // Calculer le rang en Prés
-                    const equipesPLPres = [...equipesPL].sort((a, b) => b.pres - a.pres);
-                    const rangPres = equipesPLPres.findIndex(e => e.nom === eq.nom) + 1;
+                    const rangPres = rangExAequo(eq.pres, equipesPL.map(e => e.pres));
                     const presClass = getRankCellClass(rangPres);
                     
                     // scoreClass pour le total PL
@@ -4908,146 +4902,196 @@ if (rang === 1) rankBadge = rang;
         }
 
                 // ONGLET 2 : TABLEAU DES JUGES
+        // Rang avec ex-aequo (même valeur → même rang). values = toutes les valeurs comparables.
+        function rangExAequo(val, values) {
+            const r = x => Math.round((x || 0) * 100) / 100;
+            return values.filter(v => r(v) > r(val)).length + 1;
+        }
+        // Rang ex-aequo d'une équipe dans un tableau de {nom, score}. 0 si absente.
+        function rkIn(arr, nom) {
+            const it = arr.find(s => s.nom === nom);
+            return it ? rangExAequo(it.score, arr.map(s => s.score)) : 0;
+        }
+        const JUDGES_MODE_DESC = {
+            combinee: 'Total score by judge for each team (Tech + Pres − Deductions)',
+            components: 'Program components by judge for each team — Total = Skating Skills + Composition + Presentation',
+            goe: 'Average GOE grade by judge for each team (−5…+5) — what the judge thought of the execution, independent of the level set by the controller'
+        };
+        function switchJudgesMode(m) {
+            window._judgesMode = m;
+            document.querySelectorAll('.jmode').forEach(d => { d.style.display = 'none'; });
+            document.querySelectorAll('.jmode-' + m).forEach(d => { d.style.display = 'block'; });
+            document.querySelectorAll('[data-jmode]').forEach(b => {
+                const on = b.getAttribute('data-jmode') === m;
+                b.style.background = on ? '#1e3c72' : 'white';
+                b.style.color = on ? 'white' : '#1e3c72';
+            });
+            document.querySelectorAll('.judges-mode-desc').forEach(p => { p.textContent = JUDGES_MODE_DESC[m] || ''; });
+        }
         function genererTableauJuges(resPC, resPL) {
+            if (!window._judgesMode) window._judgesMode = 'combinee';
+            const m = window._judgesMode;
             let html = '<div style="background:white;padding:8px;border-radius:10px;margin:20px 0;">';
             html += '<h2 style="color:#1e3c72;margin-top:0;">👨‍⚖️ Judges</h2>';
-            html += '<p style="margin-bottom:15px;">Total score by judge for each team (Tech + Pres - Deductions)</p>';
-            
+            html += `<p class="judges-mode-desc" style="margin-bottom:12px;">${JUDGES_MODE_DESC[m]}</p>`;
+
+            // Sélecteur Combinée / Components / GOE
+            const jb = (k, lbl) => `<button data-jmode="${k}" onclick="switchJudgesMode('${k}')" style="padding:8px 16px;border-radius:999px;border:2px solid #1e3c72;cursor:pointer;font-weight:600;font-size:0.85em;${m===k?'background:#1e3c72;color:white;':'background:white;color:#1e3c72;'}">${lbl}</button>`;
+            html += `<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">${jb('combinee','🔵 Combinée')}${jb('components','🟣 Components')}${jb('goe','🟠 GOE')}</div>`;
+
             // Sous-onglets PC / PL
             html += '<div class="sub-tabs">';
             if (resPC) html += '<button class="sub-tab active" onclick="switchSubTab(\'judges\', \'pc\')">📘 Short Program</button>';
             if (resPL) html += `<button class="sub-tab ${!resPC ? 'active' : ''}" onclick="switchSubTab('judges', 'pl')">📗 Free Skate</button>`;
             html += '</div>';
-            
+
+            const modeWrap = (res) => ['combinee','components','goe'].map(mm =>
+                `<div class="jmode jmode-${mm}" style="display:${mm===m?'block':'none'};">${genererTableauJugesSimple(res, mm)}</div>`
+            ).join('');
+
             // Contenu PC
             if (resPC) {
                 html += '<div class="sub-content active" id="judges-pc">';
-                html += genererTableauJugesSimple(resPC);
+                html += modeWrap(resPC);
                 html += '</div>';
             }
-            
+
             // Contenu PL
             if (resPL) {
                 html += `<div class="sub-content ${!resPC ? 'active' : ''}" id="judges-pl">`;
-                html += genererTableauJugesSimple(resPL);
+                html += modeWrap(resPL);
                 html += '</div>';
             }
-            
+
             html += '</div>';
             return html;
         }
 
                 // ONGLET 3 : TABLEAU DES ÉLÉMENTS
-        function genererTableauJugesSimple(res) {
+        function genererTableauJugesSimple(res, mode) {
+            mode = mode || 'combinee';
             const equipesTriees = [...res.data.equipes].sort((a, b) => b.total - a.total);
             const nbJuges = equipesTriees[0]?.composantes?.composition?.length || 0;
-            
-            const colW = 50;
-            let html = '<div style="overflow-x:auto;"><table style="border-collapse:collapse;min-width:600px;table-layout:fixed;">';
-            html += '<colgroup>';
-            html += '<col style="width:22px">';
-            html += '<col style="width:100px">';
-            for (let j = 0; j < nbJuges; j++) html += `<col style="width:${colW}px">`;
-            html += '</colgroup>';
-            html += '<thead><tr style="background:#f5f5f5;position:sticky;top:0;z-index:3;">';
-            html += '<th style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:0;background:#f5f5f5;z-index:4;text-align:center;font-size:0.8em;">#</th>';
-            html += '<th style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:22px;background:#f5f5f5;z-index:4;width:100px;text-align:left;">Team</th>';
-            
-            for (let j = 1; j <= nbJuges; j++) {
-                chargerJugesDB();
-                const panelKey = `${res.compId}_${res.cat}_${res.prog}`;
-                const compObj = liste.find(c => String(c.id) === String(res.compId));
-                const panel = (compObj && compObj.panels && compObj.panels[panelKey]) || [];
-                const jugeId = panel[j-1] || '';
-                const jugeInfo = jugesDB.find(x => x.id === jugeId);
-                if (jugeInfo) {
-                    html += `<th style="padding:6px 4px;border:1px solid #ddd;text-align:center;font-size:0.8em;cursor:pointer;" title="${jugeInfo.prenom} ${jugeInfo.nom} (${jugeInfo.pays})" onclick="afficherPageJuge('${jugeInfo.id}')">
-                        <img src="https://flagcdn.com/24x18/${isoA3toA2(jugeInfo.pays)}.png" onerror="this.style.display='none'">
-                    </th>`;
-                } else {
-                    html += `<th style="padding:6px 4px;border:1px solid #ddd;text-align:center;font-size:0.8em;">J${j}</th>`;
+            const _facteur = (res.data.facteur > 10 || !res.data.facteur) ? (res.prog === 'SP' || res.prog === 'PC' ? 1.33 : 2.67) : res.data.facteur;
+            chargerJugesDB();
+            const panelKey = `${res.compId}_${res.cat}_${res.prog}`;
+            const compObj = liste.find(c => String(c.id) === String(res.compId));
+            const panel = (compObj && compObj.panels && compObj.panels[panelKey]) || [];
+
+            // En-tête juges (drapeaux) — commun à toutes les matrices
+            function headCols() {
+                let h = '';
+                for (let j = 1; j <= nbJuges; j++) {
+                    const jugeInfo = jugesDB.find(x => x.id === (panel[j-1] || ''));
+                    if (jugeInfo) {
+                        h += `<th style="padding:6px 4px;border:1px solid #ddd;text-align:center;font-size:0.8em;cursor:pointer;" title="${jugeInfo.prenom} ${jugeInfo.nom} (${jugeInfo.pays})" onclick="afficherPageJuge('${jugeInfo.id}')"><img src="https://flagcdn.com/24x18/${isoA3toA2(jugeInfo.pays)}.png" onerror="this.style.display='none'"></th>`;
+                    } else {
+                        h += `<th style="padding:6px 4px;border:1px solid #ddd;text-align:center;font-size:0.8em;">J${j}</th>`;
+                    }
                 }
+                return h;
             }
-            html += '</tr></thead><tbody>';
-            
-            equipesTriees.forEach((eq, idx) => {
-                const rang = idx + 1;
-                const bgClass = getRankCellClass(rang);
-                const deductions = eq.tech + eq.pres - eq.total;
-                
-                html += `<tr>`;
-                html += `<td class="${bgClass}" style="padding:6px 4px;border:1px solid #ddd;text-align:center;position:sticky;left:0;z-index:1;width:22px;font-size:0.85em;">${rang}</td>`;
-                html += `<td class="${bgClass}" style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:22px;z-index:1;width:100px;max-width:100px;word-break:break-word;overflow-wrap:break-word;hyphens:auto;text-align:center;font-size:0.9em;font-weight:bold;">${teamLinkShort(eq.nom)}<br><img src="https://flagcdn.com/16x12/${isoA3toA2(eq.nation)}.png" onerror="this.style.display='none'" style="vertical-align:middle;margin-top:2px;"></td>`;
-                
-                // Pour chaque juge
-                for (let j = 0; j < nbJuges; j++) {
-                    // Tech par juge : BV × (1 + GOE×0.1) pour chaque élément
-                    const techScoreJuge = calculateTechScoreForJudge(eq.elements || [], j);
-                    const facteur = (res.data.facteur > 10 || !res.data.facteur) ? (res.prog === 'SP' || res.prog === 'PC' ? 1.33 : 2.67) : res.data.facteur;
-                    const presScoreJuge = ((eq.composantes.composition[j] || 0) + 
-                                          (eq.composantes.presentation[j] || 0) + 
-                                          (eq.composantes.skatingSkills[j] || 0)) * facteur;;
-                    const totalJuge = techScoreJuge + presScoreJuge - deductions;
-                    
-                    // Calculer le rang
-                    const rangsJuge = [];
-                    equipesTriees.forEach(team => {
-                        const teamDeductions = team.tech + team.pres - team.total;
-                        const teamTechJuge = calculateTechScoreForJudge(team.elements || [], j);
-                        const teamPresJuge = ((team.composantes.composition[j] || 0) + 
-                                             (team.composantes.presentation[j] || 0) + 
-                                             (team.composantes.skatingSkills[j] || 0)) * facteur;
-                        const teamTotalJuge = teamTechJuge + teamPresJuge - teamDeductions;
-                        rangsJuge.push({ nom: team.nom, score: teamTotalJuge });
-                    });
-                    rangsJuge.sort((a, b) => b.score - a.score);
-                    const rangJuge = rangsJuge.findIndex(r => r.nom === eq.nom) + 1;
-                    
-                    const cellClass = getRankCellClass(rangJuge);
-                    
-                    html += `<td class="${cellClass}" style="padding:12px;border:1px solid #ddd;text-align:center;">`;
-                    html += `<div><strong>${totalJuge.toFixed(2)}</strong></div>`;
-                    html += `<div style="font-size:0.85em;font-weight:600;">(${rangJuge})</div>`;
-                    html += `</td>`;
-                }
-                
-                html += `</tr>`;
-            });
-            
-            html += '</tbody></table></div>';
-            html += '<div style="margin-top:15px;padding:10px;background:#f5f5f5;border-radius:5px;font-size:0.9em;">';
-            html += '<strong>Legend :</strong> Colors indicate the rank given by each judge. Gold = 1st, Silver = 2nd, Bronze = 3rd, Purple = 4th-7th.';
-            html += '</div>';
-            
-            return html;
+
+            // Rendu d'une matrice Équipes × Juges pour une valeur donnée
+            function renderMatrix(valueFn, opts) {
+                opts = opts || {};
+                let h = '<div style="overflow-x:auto;"><table style="border-collapse:collapse;min-width:600px;table-layout:fixed;">';
+                h += '<colgroup><col style="width:22px"><col style="width:100px">';
+                for (let j = 0; j < nbJuges; j++) h += '<col style="width:50px">';
+                h += '</colgroup>';
+                h += '<thead><tr style="background:#f5f5f5;position:sticky;top:0;z-index:3;">';
+                h += '<th style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:0;background:#f5f5f5;z-index:4;text-align:center;font-size:0.8em;">#</th>';
+                h += '<th style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:22px;background:#f5f5f5;z-index:4;width:100px;text-align:left;">Team</th>';
+                h += headCols();
+                h += '</tr></thead><tbody>';
+                equipesTriees.forEach((eq, idx) => {
+                    const rang = rangExAequo(eq.total, equipesTriees.map(t => t.total));
+                    const bgClass = getRankCellClass(rang);
+                    h += `<tr>`;
+                    h += `<td class="${bgClass}" style="padding:6px 4px;border:1px solid #ddd;text-align:center;position:sticky;left:0;z-index:1;width:22px;font-size:0.85em;">${rang}</td>`;
+                    h += `<td class="${bgClass}" style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:22px;z-index:1;width:100px;max-width:100px;word-break:break-word;overflow-wrap:break-word;hyphens:auto;text-align:center;font-size:0.9em;font-weight:bold;">${teamLinkShort(eq.nom)}<br><img src="https://flagcdn.com/16x12/${isoA3toA2(eq.nation)}.png" onerror="this.style.display='none'" style="vertical-align:middle;margin-top:2px;"></td>`;
+                    for (let j = 0; j < nbJuges; j++) {
+                        const val = valueFn(eq, j);
+                        const r2 = x => Math.round(x * 100) / 100;
+                        const rangJuge = equipesTriees.filter(t => r2(valueFn(t, j)) > r2(val)).length + 1; // ex-aequo = même rang
+                        const cellClass = getRankCellClass(rangJuge);
+                        const txt = ((opts.signed && val > 0) ? '+' : '') + val.toFixed(2);
+                        h += `<td class="${cellClass}" style="padding:12px;border:1px solid #ddd;text-align:center;"><div><strong>${txt}</strong></div><div style="font-size:0.85em;font-weight:600;">(${rangJuge})</div></td>`;
+                    }
+                    h += `</tr>`;
+                });
+                h += '</tbody></table></div>';
+                return h;
+            }
+
+            const legend = '<div style="margin-top:15px;padding:10px;background:#f5f5f5;border-radius:5px;font-size:0.9em;"><strong>Legend :</strong> Colors indicate the rank given by each judge. Gold = 1st, Silver = 2nd, Bronze = 3rd, Purple = 4th-7th.</div>';
+            const sub = (lbl) => `<h3 style="color:#1e3c72;margin:22px 0 8px;font-size:1.05em;">${lbl}</h3>`;
+
+            if (mode === 'components') {
+                const ss = (eq, j) => eq.composantes.skatingSkills[j] || 0;
+                const co = (eq, j) => eq.composantes.composition[j] || 0;
+                const pr = (eq, j) => eq.composantes.presentation[j] || 0;
+                const tot = (eq, j) => ss(eq, j) + co(eq, j) + pr(eq, j);
+                return sub('Total (SS + Composition + Presentation)') + renderMatrix(tot)
+                     + sub('Skating Skills') + renderMatrix(ss)
+                     + sub('Composition') + renderMatrix(co)
+                     + sub('Presentation') + renderMatrix(pr)
+                     + legend;
+            }
+            if (mode === 'goe') {
+                const goe = (eq, j) => { const gs = (eq.elements || []).map(el => (el.juges || [])[j]).filter(g => g !== undefined && g !== null); return gs.length ? gs.reduce((a, b) => a + b, 0) / gs.length : 0; };
+                return renderMatrix(goe, { signed: true }) + legend;
+            }
+            const comb = (eq, j) => { const ded = eq.tech + eq.pres - eq.total; const t = calculateTechScoreForJudge(eq.elements || [], j); const p = ((eq.composantes.composition[j] || 0) + (eq.composantes.presentation[j] || 0) + (eq.composantes.skatingSkills[j] || 0)) * _facteur; return t + p - ded; };
+            return renderMatrix(comb) + legend;
         }
 
                 // ONGLET 3 : TABLEAU DES ÉLÉMENTS
+        function switchElementsMode(m) {
+            window._elementsMode = m;
+            document.querySelectorAll('.emode').forEach(d => { d.style.display = 'none'; });
+            document.querySelectorAll('.emode-' + m).forEach(d => { d.style.display = 'block'; });
+            document.querySelectorAll('[data-emode]').forEach(b => {
+                const on = b.getAttribute('data-emode') === m;
+                b.style.background = on ? '#1e3c72' : 'white';
+                b.style.color = on ? 'white' : '#1e3c72';
+            });
+        }
         function genererTableauElements(resPC, resPL) {
+            if (!window._elementsMode) window._elementsMode = 'normal';
+            const em = window._elementsMode;
             let html = '<div style="background:white;padding:8px;border-radius:10px;margin:20px 0;">';
             html += '<h2 style="color:#1e3c72;margin-top:0;">🎯 Elements</h2>';
-            html += '<p style="margin-bottom:15px;">Performance of each team by element (Level | Score | Rank)</p>';
-            
+            html += '<p style="margin-bottom:12px;">Performance of each team by element (Level | Score | Rank)</p>';
+
+            // Sélecteur Normal / GOE
+            const eb = (k, lbl) => `<button data-emode="${k}" onclick="switchElementsMode('${k}')" style="padding:8px 16px;border-radius:999px;border:2px solid #1e3c72;cursor:pointer;font-weight:600;font-size:0.85em;${em===k?'background:#1e3c72;color:white;':'background:white;color:#1e3c72;'}">${lbl}</button>`;
+            html += `<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">${eb('normal','🔵 Normal (BV + GOE)')}${eb('goe','🟠 GOE seul')}</div>`;
+
             // Sous-onglets PC / PL
             html += '<div class="sub-tabs">';
             if (resPC) html += '<button class="sub-tab active" onclick="switchSubTab(\'elements\', \'pc\')">📘 Short Program</button>';
             if (resPL) html += `<button class="sub-tab ${!resPC ? 'active' : ''}" onclick="switchSubTab('elements', 'pl')">📗 Free Skate</button>`;
             html += '</div>';
-            
+
+            const modeWrap = (res) => ['normal','goe'].map(mm =>
+                `<div class="emode emode-${mm}" style="display:${mm===em?'block':'none'};">${genererTableauElementsSimple(res, mm)}</div>`
+            ).join('');
+
             // Contenu PC
             if (resPC) {
                 html += '<div class="sub-content active" id="elements-pc">';
-                html += genererTableauElementsSimple(resPC);
+                html += modeWrap(resPC);
                 html += '</div>';
             }
-            
+
             // Contenu PL
             if (resPL) {
                 html += `<div class="sub-content ${!resPC ? 'active' : ''}" id="elements-pl">`;
-                html += genererTableauElementsSimple(resPL);
+                html += modeWrap(resPL);
                 html += '</div>';
             }
-            
+
             html += '</div>';
             return html;
         }
@@ -5229,9 +5273,10 @@ if (rang === 1) rankBadge = rang;
             const allSP = Object.entries(seasonBestAllTeams).map(([n,v]) => ({nom:n, score:v.sp})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
             const allFS = Object.entries(seasonBestAllTeams).map(([n,v]) => ({nom:n, score:v.fs})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
             const allTotal = Object.entries(seasonBestAllTeams).map(([n,v]) => ({nom:n, score:v.sp+v.fs})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
-            const rankSP = allSP.findIndex(x=>x.nom===nomEquipe)+1;
-            const rankFS = allFS.findIndex(x=>x.nom===nomEquipe)+1;
-            const rankTotal = allTotal.findIndex(x=>x.nom===nomEquipe)+1;
+            const _rkOf = (arr) => { const it = arr.find(x=>x.nom===nomEquipe); return it ? rangExAequo(it.score, arr.map(x=>x.score)) : 0; };
+            const rankSP = _rkOf(allSP);
+            const rankFS = _rkOf(allFS);
+            const rankTotal = _rkOf(allTotal);
 
             // Score optimal théorique
             const optimal = calcOptimal(nomEquipe, spResultsOptimal, fsResultsOptimal);
@@ -5560,7 +5605,7 @@ if (rang === 1) rankBadge = rang;
                         resCompSP.data.equipes.forEach(e => { totaux[e.nom] = e.total; });
                         resCompFS.data.equipes.forEach(e => { if (totaux[e.nom] !== undefined) totaux[e.nom] += e.total; });
                         const sortedTeams = Object.entries(totaux).sort((a,b) => b[1] - a[1]);
-                        rangTotal = sortedTeams.findIndex(([n]) => n === nomEquipe) + 1;
+                        rangTotal = (totaux[nomEquipe] !== undefined) ? rangExAequo(totaux[nomEquipe], Object.values(totaux)) : 0;
                         nbTeamsTotal = sortedTeams.length;
                         totalScore = sp.eq.total + fs.eq.total;
                     }
@@ -8096,7 +8141,9 @@ if (rang === 1) rankBadge = rang;
             }
         }
 
-        function genererTableauElementsSimple(res) {
+        function genererTableauElementsSimple(res, mode) {
+            mode = mode || 'normal';
+            const elVal = el => mode === 'goe' ? ((el.goe != null) ? el.goe : 0) : ((el.score != null) ? el.score : 0);
             const equipesTriees = [...res.data.equipes].sort((a, b) => b.total - a.total);
             
             // Collecter tous les types d'éléments
@@ -8168,6 +8215,7 @@ if (rang === 1) rankBadge = rang;
             html += '<col style="width:22px">';
             html += '<col style="width:100px">';
             elementsOrdonnes.forEach(() => html += `<col style="width:${elColW}px">`);
+            html += '<col style="width:60px">';
             html += '</colgroup>';
             html += '<thead><tr style="background:#f5f5f5;position:sticky;top:0;z-index:3;">';
             html += '<th style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:0;background:#f5f5f5;z-index:4;text-align:center;font-size:0.8em;">#</th>';
@@ -8176,16 +8224,17 @@ if (rang === 1) rankBadge = rang;
             elementsOrdonnes.forEach(type => {
                 html += `<th style="padding:6px 8px;border:1px solid #ddd;text-align:center;font-size:0.8em;">${type}</th>`;
             });
+            html += '<th style="padding:6px 8px;border:1px solid #ddd;text-align:center;font-size:0.8em;background:#eef;">Moyenne</th>';
             html += '</tr></thead><tbody>';
             
             equipesTriees.forEach((eq, idx) => {
-                const rang = idx + 1;
+                const rang = rangExAequo(eq.total, equipesTriees.map(t => t.total));
                 const bgClass = getRankCellClass(rang);
-                
+
                 html += `<tr>`;
                 html += `<td class="${bgClass}" style="padding:6px 4px;border:1px solid #ddd;text-align:center;position:sticky;left:0;z-index:1;width:22px;font-size:0.85em;">${rang}</td>`;
                 html += `<td class="${bgClass}" style="padding:6px 4px;border:1px solid #ddd;position:sticky;left:22px;z-index:1;width:100px;max-width:100px;word-break:break-word;overflow-wrap:break-word;hyphens:auto;text-align:center;font-size:0.9em;font-weight:bold;">${teamLinkShort(eq.nom)}<br><img src="https://flagcdn.com/16x12/${isoA3toA2(eq.nation)}.png" onerror="this.style.display='none'" style="vertical-align:middle;margin-top:2px;"></td>`;
-                
+
                 elementsOrdonnes.forEach(type => {
                     // Pour ME/Pa, chercher ME ou Pa selon ce que l'équipe a
                     // Pour fusions Base (ex: NHE+s = NHE+s + NHE+sB + NHEB+s), chercher toutes les variantes
@@ -8204,7 +8253,7 @@ if (rang === 1) rankBadge = rang;
                         equipesTriees.forEach(team => {
                             const teamEl = team.elements.find(el => typesAChercher.includes(el.type));
                             if (teamEl) {
-                                scoresElement.push({ nom: team.nom, score: teamEl.score });
+                                scoresElement.push({ nom: team.nom, score: elVal(teamEl) });
                             }
                         });
                         scoresElement.sort((a, b) => b.score - a.score);
@@ -8222,14 +8271,22 @@ if (rang === 1) rankBadge = rang;
                         
                         html += `<td class="${cellClass}" style="padding:12px;border:1px solid #ddd;text-align:center;">`;
                         html += `<div style="font-weight:600;">${labelNiveau}</div>`;
-                        html += `<div><strong>${element.score != null ? element.score.toFixed(2) : '-'}</strong></div>`;
+                        html += `<div><strong>${mode === 'goe' ? (element.goe != null ? (element.goe > 0 ? '+' : '') + element.goe.toFixed(2) : '-') : (element.score != null ? element.score.toFixed(2) : '-')}</strong></div>`;
                         html += `<div style="font-size:0.85em;font-weight:600;">(${rangElement})</div>`;
                         html += `</td>`;
                     } else {
                         html += `<td style="padding:12px;border:1px solid #ddd;text-align:center;background:#f5f5f5;">-</td>`;
                     }
                 });
-                
+
+                // Colonne Moyenne (moyenne sur les éléments)
+                const _avgOf = (team) => { const els = team.elements || []; return els.length ? els.reduce((s, el) => s + elVal(el), 0) / els.length : 0; };
+                const _moy = _avgOf(eq);
+                const _r2 = x => Math.round(x * 100) / 100;
+                const _rangTot = equipesTriees.filter(t => _r2(_avgOf(t)) > _r2(_moy)).length + 1;
+                const _totClass = getRankCellClass(_rangTot);
+                html += `<td class="${_totClass}" style="padding:12px;border:1px solid #ddd;text-align:center;font-weight:bold;"><div><strong>${mode === 'goe' ? (_moy > 0 ? '+' : '') + _moy.toFixed(2) : _moy.toFixed(2)}</strong></div><div style="font-size:0.85em;font-weight:600;">(${_rangTot})</div></td>`;
+
                 html += `</tr>`;
             });
             
@@ -8294,8 +8351,8 @@ if (rang === 1) rankBadge = rang;
                 });
                 scoresTech.sort((a, b) => b.score - a.score);
                 scoresPres.sort((a, b) => b.score - a.score);
-                const rangTech = scoresTech.findIndex(s => s.nom === team.nom) + 1;
-                const rangPres = scoresPres.findIndex(s => s.nom === team.nom) + 1;
+                const rangTech = rangExAequo(team.tech, scoresTech.map(s => s.score));
+                const rangPres = rangExAequo(team.pres, scoresPres.map(s => s.score));
                 
                 html += `<div class="team-section" style="margin-bottom:10px;border:2px solid #667eea;border-radius:10px;padding:6px;background:white;box-shadow:0 4px 6px rgba(0,0,0,0.1);">`;
                 
@@ -8437,7 +8494,7 @@ if (rang === 1) rankBadge = rang;
                         scoresTechJuge.push({ nom: eq.nom, score: techScore });
                     });
                     scoresTechJuge.sort((a, b) => b.score - a.score);
-                    const rangTechJuge = scoresTechJuge.findIndex(s => s.nom === team.nom) + 1;
+                    const rangTechJuge = rkIn(scoresTechJuge, team.nom);
                     
                     let rangColor = rangTechJuge < officialRank ? '#2e7d32' : rangTechJuge > officialRank ? '#c62828' : '#000';
                     const colorClass = rangTechJuge === 1 ? 'rank-cell-1-transparent' : 
@@ -8466,7 +8523,7 @@ if (rang === 1) rankBadge = rang;
                         scoresComp.push({ nom: eq.nom, score: moyenne });
                     });
                     scoresComp.sort((a, b) => b.score - a.score);
-                    const rangComp = scoresComp.findIndex(s => s.nom === team.nom) + 1;
+                    const rangComp = rkIn(scoresComp, team.nom);
                     
                     const compColorClass = rangComp === 1 ? 'rank-cell-1-transparent' : 
                                           rangComp === 2 ? 'rank-cell-2-transparent' : 
@@ -8484,7 +8541,7 @@ if (rang === 1) rankBadge = rang;
                             scoresCompJuge.push({ nom: eq.nom, score: eq.composantes[comp][jIdx] });
                         });
                         scoresCompJuge.sort((a, b) => b.score - a.score);
-                        const rangCompJuge = scoresCompJuge.findIndex(s => s.nom === team.nom) + 1;
+                        const rangCompJuge = rkIn(scoresCompJuge, team.nom);
                         
                         let rangColor = rangCompJuge < rangComp ? '#2e7d32' : rangCompJuge > rangComp ? '#c62828' : '#000';
                         
@@ -8514,7 +8571,7 @@ if (rang === 1) rankBadge = rang;
                         scoresPresJuge.push({ nom: eq.nom, score: pScore });
                     });
                     scoresPresJuge.sort((a, b) => b.score - a.score);
-                    const rangPresJuge = scoresPresJuge.findIndex(s => s.nom === team.nom) + 1;
+                    const rangPresJuge = rkIn(scoresPresJuge, team.nom);
                     
                     let rangColor = rangPresJuge < officialRank ? '#2e7d32' : rangPresJuge > officialRank ? '#c62828' : '#000';
                     const colorClass = rangPresJuge === 1 ? 'rank-cell-1-transparent' : 
@@ -8561,7 +8618,7 @@ if (rang === 1) rankBadge = rang;
                         scoresTotalJuge.push({ nom: eq.nom, score: tScore + pScore - eqDeductions });
                     });
                     scoresTotalJuge.sort((a, b) => b.score - a.score);
-                    const rangTotalJuge = scoresTotalJuge.findIndex(s => s.nom === team.nom) + 1;
+                    const rangTotalJuge = rkIn(scoresTotalJuge, team.nom);
                     
                     let rangColor = rangTotalJuge < officialRank ? '#2e7d32' : rangTotalJuge > officialRank ? '#c62828' : '#000';
                     const colorClass = rangTotalJuge === 1 ? 'rank-cell-1-very-opaque' : 
@@ -8675,7 +8732,8 @@ if (rang === 1) rankBadge = rang;
                     if (equipePC) {
                         // Calculer le rang basé sur le score
                         const equipesTriees = [...resPC.data.equipes].sort((a, b) => b.total - a.total);
-                        const rangPC = equipesTriees.findIndex(e => e.nom === nomCanonique) + 1;
+                        const _eqPC = equipesTriees.find(e => e.nom === nomCanonique);
+                        const rangPC = _eqPC ? rangExAequo(_eqPC.total, equipesTriees.map(e => e.total)) : 0;
                         
                         html += '<div style="background:white;padding:8px;border-radius:10px;margin:20px 0;border:2px solid #2196F3;">';
                         html += '<h3 style="color:#1e3c72;margin-top:0;">📘 SHORT PROGRAM</h3>';
@@ -8771,7 +8829,8 @@ if (rang === 1) rankBadge = rang;
                     if (equipePL) {
                         // Calculer le rang basé sur le score
                         const equipesTriees = [...resPL.data.equipes].sort((a, b) => b.total - a.total);
-                        const rangPL = equipesTriees.findIndex(e => e.nom === nomCanonique) + 1;
+                        const _eqPL = equipesTriees.find(e => e.nom === nomCanonique);
+                        const rangPL = _eqPL ? rangExAequo(_eqPL.total, equipesTriees.map(e => e.total)) : 0;
                         
                         html += '<div style="background:white;padding:8px;border-radius:10px;margin:20px 0;border:2px solid #4CAF50;">';
                         html += '<h3 style="color:#1e3c72;margin-top:0;">📗 FREE SKATE</h3>';
